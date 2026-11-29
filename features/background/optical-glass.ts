@@ -21,8 +21,7 @@ const material = new THREE.MeshPhysicalMaterial({
   clearcoatRoughness: 0.025,
   iridescence: 0.12,
   iridescenceIOR: 1.3,
-  iridescenceThicknessMinimum: 100,
-iridescenceThicknessMaximum: 260,
+  iridescenceThicknessRange: [100, 260],
   side: THREE.FrontSide,
 });
 
