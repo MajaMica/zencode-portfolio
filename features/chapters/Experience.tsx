@@ -21,21 +21,30 @@ export default function Experience() {
         {experience.introduction}
       </p>
 
-      <dl className="experience-metrics">
-        {experience.metrics.map((metric) => (
+      <div className="experience-sections">
+        {experience.sections.map((section) => (
           <div
-            className="experience-metric"
-            key={metric.label}
+            className="experience-entry"
+            key={section.id}
           >
-            <dt>{metric.label}</dt>
-            <dd>{metric.value}</dd>
+            <span className="experience-index">
+              {section.id}
+            </span>
+
+            <div className="experience-entry-content">
+              <h3>
+                {section.title}
+
+                {section.accent && (
+                  <em>{section.accent}</em>
+                )}
+              </h3>
+
+              <p>{section.description}</p>
+            </div>
           </div>
         ))}
-      </dl>
-
-      <p className="experience-conclusion">
-        {experience.conclusion}
-      </p>
+      </div>
     </section>
   );
 }

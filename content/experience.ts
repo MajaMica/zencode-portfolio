@@ -3,25 +3,26 @@ export const experience = {
   heading: "Built through",
   accent: "experience.",
   introduction:
-    "Working independently since 2019, with clients who kept coming back. Some for years. Production teaches you things no tutorial can.",
-  metrics: [
+    "Seven years in production. A career shaped by real problems, not a single technology.",
+  sections: [
     {
-      value: "7",
-      label: "Years in production",
+      id: "01",
+      title: "An evolving engineering practice.",
+      description:
+        "From PHP, WooCommerce and Roots Sage to TypeScript, Node.js, Next.js and mobile application development. I continue to expand my technical foundations through real projects and new challenges.",
     },
     {
-      value: "20+",
-      label: "Projects delivered",
+      id: "02",
+      title: "Engineering meets creativity.",
+      description:
+        "Backend systems, mobile applications and immersive storytelling websites. Different challenges, the same attention to architecture, maintainability and execution.",
     },
     {
-      value: "3,000+",
-      label: "Products migrated without downtime",
-    },
-    {
-      value: "~10",
-      label: "Large WooCommerce stores",
+      id: "03",
+      title: "Performance is not a promise.",
+      accent: "It is something you can verify.",
+      description:
+        "Explore my production websites and independently audit their performance through live testing tools.",
     },
   ],
-  conclusion:
-    "From stabilising legacy codebases to building new applications, my responsibility extends beyond the initial release.",
 };
