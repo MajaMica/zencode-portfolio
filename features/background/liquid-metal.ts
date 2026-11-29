@@ -5,6 +5,7 @@ import { RibbonPath } from "./ribbon-paths";
 import { createOpticalGlass } from "./optical-glass";
 import { createLighting } from "./lighting";
 import { createMetalMaterials } from "./materials";
+import { createPostProcessing } from "./post-processing";
 
 export function createLiquidMetal(
   canvas: HTMLCanvasElement,
@@ -67,9 +68,9 @@ export function createLiquidMetal(
     const path = new RibbonPath(index);
 
     const mesh = new THREE.Mesh(
-  ribbon.geometry,
-  materials[index],
-);
+      ribbon.geometry,
+      materials[index],
+    );
 
     mesh.frustumCulled = false;
 
@@ -86,6 +87,10 @@ export function createLiquidMetal(
   });
 
   const glass = createOpticalGlass(scene);
+
+  let postProcessing: ReturnType<
+    typeof createPostProcessing
+  > | null = null;
 
   let width = 0;
   let height = 0;
@@ -107,16 +112,30 @@ export function createLiquidMetal(
     camera.aspect = width / Math.max(height, 1);
 
     camera.updateProjectionMatrix();
-  }
 
-  function render(
-    time: number,
-    progress: number,
-  ) {
-    const nextDpr = Math.min(
-      window.devicePixelRatio || 1,
-      1.5,
-    );
+    if (width > 860) {
+      postProcessing ??= createPostProcessing(
+        renderer,
+        scene,
+        camera,
+      );
+
+      postProcessing.resize(width, height, dpr);
+    } else {
+      postProcessing?.dispose();
+      postProcessing = null;
+    }
+  }
+function render(
+  elapsedTime: number,
+  progress: number,
+) {
+  const time = elapsedTime + 8;
+
+  const nextDpr = Math.min(
+    window.devicePixelRatio || 1,
+    1.5,
+  );
 
     if (
       width !== window.innerWidth ||
@@ -159,12 +178,13 @@ export function createLiquidMetal(
       Math.sin(progress * 0.8) * 0.6;
 
     group.scale.setScalar(mobile ? 0.7 : 1);
-    scene.environmentRotation.y =
-  Math.sin(time * 0.035) * 0.22 +
-  progress * 0.045;
 
-scene.environmentRotation.x =
-  Math.sin(time * 0.025) * 0.08;
+    scene.environmentRotation.y =
+      Math.sin(time * 0.035) * 0.22 +
+      progress * 0.045;
+
+    scene.environmentRotation.x =
+      Math.sin(time * 0.025) * 0.08;
 
     lighting.update(time, progress);
 
@@ -175,10 +195,16 @@ scene.environmentRotation.x =
       mobile,
     );
 
-    renderer.render(scene, camera);
+    if (postProcessing) {
+      postProcessing.render(time, progress);
+    } else {
+      renderer.render(scene, camera);
+    }
   }
 
   function dispose() {
+    postProcessing?.dispose();
+
     glass.dispose();
     lighting.dispose();
 
@@ -187,8 +213,9 @@ scene.environmentRotation.x =
     });
 
     materials.forEach((material) => {
-  material.dispose();
-});
+      material.dispose();
+    });
+
     environment.dispose();
     renderer.dispose();
   }
