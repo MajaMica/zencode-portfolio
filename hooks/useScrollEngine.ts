@@ -76,17 +76,19 @@ export function useScrollEngine() {
     };
 
     const frame = (now: number) => {
-      const delta = Math.min(
-        0.05,
-        (now - lastTime) / 1000,
-      );
+      const elapsed = Math.max(
+  0,
+  (now - lastTime) / 1000,
+);
+
+const delta = Math.min(0.05, elapsed);
 
       lastTime = now;
       state.delta = delta;
 
-      if (!state.reducedMotion) {
-        state.time += delta;
-      }
+      if (!state.reducedMotion && !document.hidden) {
+  state.time += Math.min(elapsed, 0.25);
+}
 
       const smoothing = state.reducedMotion
         ? 1
