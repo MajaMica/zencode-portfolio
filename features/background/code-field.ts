@@ -82,7 +82,7 @@ export function createCodeField() {
           Math.min(y / height, 1 - y / height) * 4,
         );
 
-        ctx.fillStyle = `rgba(242, 242, 242, ${0.045 * edge})`;
+        ctx.fillStyle = `rgba(242, 242, 242, ${0.22 * edge})`;
 
         ctx.fillText(
           column.lines[i % column.lines.length],

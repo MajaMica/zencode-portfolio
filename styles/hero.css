@@ -38,7 +38,7 @@
   margin-top: 28px;
   font: 400 11px/1.6 var(--font-geist-mono), monospace;
   letter-spacing: 0.06em;
-  color: rgb(242 242 242 / 48%);
+  color: rgb(242 242 242 / 72%);
   text-transform: uppercase;
 }
 
@@ -56,7 +56,7 @@
   font: 400 10.5px var(--font-geist-mono), monospace;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgb(242 242 242 / 48%);
+  color: rgb(242 242 242 / 72%);
 }
 
 .scroll-cue i {

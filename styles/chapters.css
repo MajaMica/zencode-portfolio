@@ -1,7 +1,24 @@
 .chapter-panel {
   position: absolute;
   z-index: 4;
+  isolation: isolate;
   will-change: transform, opacity, filter;
+}
+
+.chapter-panel::before {
+  content: "";
+  position: absolute;
+  inset: -12% -15%;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 45% 55%,
+    rgb(3 5 9 / 72%) 0%,
+    rgb(3 5 9 / 55%) 35%,
+    rgb(3 5 9 / 22%) 60%,
+    transparent 76%
+  );
 }
 
 .eyebrow {
@@ -11,7 +28,7 @@
   font: 400 11px var(--font-geist-mono), monospace;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(242 242 242 / 48%);
+  color: rgb(242 242 242 / 72%);
 }
 
 .eyebrow b {
@@ -23,13 +40,19 @@
   content: "";
   width: 48px;
   height: 1px;
-  background: rgb(242 242 242 / 14%);
+  background: rgb(242 242 242 / 24%);
 }
 
 .lede {
   max-width: 44ch;
   font-size: clamp(15px, 1.15vw, 18px);
-  font-weight: 300;
-  line-height: 1.6;
-  color: rgb(242 242 242 / 72%);
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgb(242 242 242 / 90%);
+}
+
+@media (max-width: 860px) {
+  .chapter-panel::before {
+    inset: -8% -10%;
+  }
 }

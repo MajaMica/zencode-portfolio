@@ -70,10 +70,11 @@
     margin-top: 18px;
   }
 
-  .experience-item {
-    padding: 10px 0;
-    gap: 14px;
-  }
+  .experience-item p {
+  margin: 0;
+  font: 400 12px/1.7 var(--font-geist-mono), monospace;
+  color: rgb(242 242 242 / 78%);
+}
 
   .experience-item h3 {
     font-size: 15px;
