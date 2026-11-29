@@ -19,6 +19,10 @@ export function createPostProcessing(
     maxblur: 0.003,
   });
 
+const uniforms = bokehPass.uniforms as {
+  focus: THREE.IUniform<number>;
+};
+
   const outputPass = new OutputPass();
 
   composer.addPass(renderPass);
@@ -35,12 +39,11 @@ export function createPostProcessing(
   }
 
   function render(time: number, progress: number) {
-    bokehPass.uniforms["focus"].value =
-      10 + Math.sin(time * 0.06) * 0.25;
+  uniforms.focus.value =
+    10 + Math.sin(time * 0.06) * 0.25;
 
-    composer.render();
-  }
-
+  composer.render();
+}
   function dispose() {
     renderPass.dispose();
     bokehPass.dispose();
