@@ -1,29 +1,4 @@
-const stack = [
-  {
-    label: "Languages",
-    technologies: "PHP · JavaScript · TypeScript",
-  },
-  {
-    label: "Frontend",
-    technologies: "React · Next.js · React Native",
-  },
-  {
-    label: "Backend",
-    technologies: "PHP · Node.js · REST APIs",
-  },
-  {
-    label: "Data",
-    technologies: "MySQL · PostgreSQL · Supabase",
-  },
-  {
-    label: "Platforms",
-    technologies: "WordPress · WooCommerce · Sage",
-  },
-  {
-    label: "Tooling",
-    technologies: "Git · Blade · Tailwind CSS",
-  },
-];
+import { expertise } from "@/content/expertise";
 
 export default function Expertise() {
   return (
@@ -34,24 +9,50 @@ export default function Expertise() {
       inert
     >
       <div className="eyebrow">
-        <b>03</b> Expertise
+        <b>03</b> {expertise.eyebrow}
       </div>
 
       <h2 id="expertise-heading">
-        Engineering
-        <em>across layers.</em>
+        {expertise.heading}
+        <em>{expertise.accent}</em>
       </h2>
 
-      <div className="expertise-stack">
-        {stack.map((item) => (
-          <div
-            className="expertise-row"
-            key={item.label}
+      <p className="lede">
+        {expertise.introduction}
+      </p>
+
+      <div className="expertise-grid">
+        {expertise.areas.map((area) => (
+          <article
+            className={`expertise-area expertise-area-${area.id}`}
+            key={area.id}
           >
-            <span>{item.label}</span>
-            <strong>{item.technologies}</strong>
-          </div>
+            <div className="expertise-label">
+              <span>{area.id}</span>
+              {area.label}
+            </div>
+
+            <h3>{area.title}</h3>
+
+            <p>{area.description}</p>
+
+            <ul className="expertise-technologies">
+              {area.technologies.map((technology) => (
+                <li key={technology}>
+                  {technology}
+                </li>
+              ))}
+            </ul>
+          </article>
         ))}
+      </div>
+
+      <div className="expertise-learning">
+        <span>{expertise.learning.label}</span>
+
+        <strong>
+          {expertise.learning.technologies.join(" · ")}
+        </strong>
       </div>
     </section>
   );

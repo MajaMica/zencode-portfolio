@@ -26,7 +26,7 @@ export const terminalContent: Record<
         lines: [
           "production    7 years",
           "projects      20+",
-          "focus         backend engineering",
+          "focus         full-stack development",
           "current       TypeScript, Node.js",
           "database      PostgreSQL",
           "foundation    PHP, WooCommerce",
@@ -37,7 +37,7 @@ export const terminalContent: Record<
         lines: [
           "Based in Serbia.",
           "Relocating to Germany.",
-          "Open to backend and full-stack roles.",
+          "Open to full-stack engineering roles.",
         ],
       },
     ],
@@ -69,6 +69,45 @@ export const terminalContent: Record<
         lines: [
           "stores         approximately 10",
           "catalog size   5,000–6,000 products",
+        ],
+      },
+    ],
+  },
+    expertise: {
+    sections: [
+      {
+        command: "stack --backend",
+        lines: [
+          "Node.js",
+          "TypeScript",
+          "Express",
+          "REST APIs",
+          "Prisma",
+        ],
+      },
+      {
+        command: "stack --data",
+        lines: [
+          "PostgreSQL",
+          "MySQL",
+          "Supabase",
+        ],
+      },
+      {
+        command: "stack --tooling",
+        lines: [
+          "Git",
+          "Tailwind CSS",
+          "Blade",
+          "Vite",
+        ],
+      },
+      {
+        command: "learning --active",
+        lines: [
+          "NestJS",
+          "Terraform",
+          "CI/CD pipelines",
         ],
       },
     ],

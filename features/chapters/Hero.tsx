@@ -39,7 +39,7 @@ export default function Hero() {
     <span className="identity-meta-label">
       Engineering focus
     </span>
-    <strong>Backend engineering</strong>
+    <strong>Full-stack development</strong>
   </div>
 
   <div className="identity-meta-item">

@@ -8,11 +8,11 @@
 }
 
 .expertise h2 {
-  margin: 24px 0 36px;
+  margin: 18px 0 20px;
   font-family: var(--font-instrument-serif), serif;
-  font-size: clamp(54px, 7vw, 120px);
+  font-size: clamp(48px, min(6.5vw, 9vh), 110px);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.035em;
 }
 
@@ -22,31 +22,146 @@
   color: #a5d7e8;
 }
 
-.expertise-stack {
-  width: 100%;
-  max-width: 760px;
+.expertise .lede {
+  max-width: 65ch;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.7;
 }
 
-.expertise-row {
+.expertise-grid {
   display: grid;
-  grid-template-columns: 130px 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  max-width: 880px;
+  margin-top: 24px;
+}
+
+.expertise-area {
+  position: relative;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(242 242 242 / 18%);
+}
+
+.expertise-area::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 24px;
+  height: 1px;
+  background: #3fb2da;
+}
+
+.expertise-label {
+  display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 18px 0;
-  border-top: 1px solid rgb(242 242 242 / 12%);
-}
-
-.expertise-row span {
-  font: 400 11px var(--font-geist-mono), monospace;
-  letter-spacing: 0.12em;
+  gap: 10px;
+  font: 400 10px/1.5 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgb(242 242 242 / 48%);
+  color: rgb(242 242 242 / 68%);
 }
 
-.expertise-row strong {
-  font-size: clamp(16px, 1.8vw, 28px);
+.expertise-label span {
+  color: #3fb2da;
+}
+
+.expertise-area h3 {
+  margin: 8px 0;
+  font-family: var(--font-instrument-serif), serif;
+  font-size: clamp(24px, 2vw, 34px);
   font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   color: var(--foreground);
+}
+
+.expertise-area p {
+  max-width: 48ch;
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.7;
+  color: rgb(242 242 242 / 82%);
+  text-wrap: pretty;
+}
+
+.expertise-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 0;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expertise-technologies li {
+  font: 400 10px/1.6 var(--font-geist-mono), monospace;
+  color: #a5d7e8;
+}
+
+.expertise-technologies li:not(:last-child)::after {
+  content: "/";
+  margin: 0 9px;
+  color: rgb(242 242 242 / 30%);
+}
+
+.expertise-learning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  max-width: 880px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(242 242 242 / 14%);
+}
+
+.expertise-learning span {
+  font: 400 10px/1.5 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3fb2da;
+}
+
+.expertise-learning strong {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgb(242 242 242 / 78%);
+}
+
+@media (max-height: 800px) and (min-width: 861px) {
+  .expertise h2 {
+    margin: 14px 0 16px;
+  }
+
+  .expertise-grid {
+    gap: 16px 28px;
+    margin-top: 18px;
+  }
+
+  .expertise-area {
+    padding-top: 10px;
+  }
+
+  .expertise-area h3 {
+    margin: 6px 0;
+  }
+
+  .expertise-area p {
+    line-height: 1.6;
+  }
+
+  .expertise-technologies {
+    margin-top: 8px;
+  }
+
+  .expertise-learning {
+    margin-top: 18px;
+    padding-top: 12px;
+  }
 }
 
 @media (max-width: 860px) {
@@ -59,21 +174,63 @@
   }
 
   .expertise h2 {
-    font-size: clamp(42px, 10vw, 72px);
-    margin: 16px 0 24px;
+    font-size: clamp(38px, 10vw, 72px);
+    margin: 12px 0 16px;
   }
 
-  .expertise-row {
-    grid-template-columns: 85px 1fr;
-    gap: 12px;
-    padding: 10px 0;
+  .expertise .lede {
+    font-size: 13px;
+    line-height: 1.5;
   }
 
-  .expertise-row span {
+  .expertise-grid {
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .expertise-area {
+    padding-top: 10px;
+  }
+
+  .expertise-label {
+    font-size: 8px;
+    gap: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .expertise-area h3 {
+    font-size: 21px;
+    margin: 6px 0;
+  }
+
+  .expertise-area p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .expertise-technologies {
+    margin-top: 8px;
+  }
+
+  .expertise-technologies li {
     font-size: 9px;
   }
 
-  .expertise-row strong {
-    font-size: 15px;
+  .expertise-technologies li:not(:last-child)::after {
+    margin: 0 5px;
+  }
+
+  .expertise-learning {
+    gap: 6px 12px;
+    margin-top: 16px;
+    padding-top: 10px;
+  }
+
+  .expertise-learning span {
+    font-size: 9px;
+  }
+
+  .expertise-learning strong {
+    font-size: 11px;
   }
 }
