@@ -1,0 +1,157 @@
+import * as THREE from "three";
+
+export function createRibbonGeometry(
+  segments = 160,
+  radialSegments = 20,
+) {
+  const geometry = new THREE.BufferGeometry();
+
+  const stride = radialSegments + 1;
+
+  const positions = new Float32Array(
+    (segments + 1) * stride * 3,
+  );
+
+  const indices: number[] = [];
+
+  for (let i = 0; i < segments; i++) {
+    for (let j = 0; j < radialSegments; j++) {
+      const a = i * stride + j;
+      const b = a + stride;
+      const c = b + 1;
+      const d = a + 1;
+
+      indices.push(a, d, b, b, d, c);
+    }
+  }
+
+  const attribute = new THREE.BufferAttribute(
+    positions,
+    3,
+  );
+
+  attribute.setUsage(THREE.DynamicDrawUsage);
+
+  geometry.setAttribute("position", attribute);
+  geometry.setIndex(indices);
+
+  const center = new THREE.Vector3();
+  const previous = new THREE.Vector3();
+  const next = new THREE.Vector3();
+  const tangent = new THREE.Vector3();
+  const normal = new THREE.Vector3();
+  const binormal = new THREE.Vector3();
+  const axis = new THREE.Vector3(0, 0, 1);
+
+  function update(
+    curve: THREE.Curve<THREE.Vector3>,
+    time: number,
+    phase: number,
+    width: number,
+    thickness: number,
+  ) {
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+
+      curve.getPoint(t, center);
+
+      curve.getPoint(
+        Math.max(0, t - 0.001),
+        previous,
+      );
+
+      curve.getPoint(
+        Math.min(1, t + 0.001),
+        next,
+      );
+
+      tangent
+        .subVectors(next, previous)
+        .normalize();
+
+      normal
+        .crossVectors(axis, tangent)
+        .normalize();
+
+      binormal
+        .crossVectors(tangent, normal)
+        .normalize();
+
+      const twist =
+        t * Math.PI * 2.4 +
+        Math.sin(t * 7 + time * 0.35 + phase) *
+          0.65 +
+        phase;
+
+      normal.applyAxisAngle(tangent, twist);
+      binormal.applyAxisAngle(tangent, twist);
+
+      const taper =
+        0.12 +
+        0.88 * Math.pow(Math.sin(Math.PI * t), 0.65);
+
+      const variation =
+        0.8 +
+        Math.sin(t * 12 + phase + time * 0.3) *
+          0.2;
+
+      const radiusX = width * taper * variation;
+      const radiusY = thickness * taper;
+
+      for (let j = 0; j <= radialSegments; j++) {
+        const angle =
+          (j / radialSegments) * Math.PI * 2;
+
+        const x = Math.cos(angle) * radiusX;
+        const y = Math.sin(angle) * radiusY;
+
+        const index = i * stride + j;
+
+        attribute.setXYZ(
+          index,
+          center.x + normal.x * x + binormal.x * y,
+          center.y + normal.y * x + binormal.y * y,
+          center.z + normal.z * x + binormal.z * y,
+        );
+      }
+    }
+
+    attribute.needsUpdate = true;
+
+    geometry.computeVertexNormals();
+
+    const normals = geometry.attributes.normal;
+
+    for (let i = 0; i <= segments; i++) {
+      const first = i * stride;
+      const last = first + radialSegments;
+
+      normal.set(
+        normals.getX(first) + normals.getX(last),
+        normals.getY(first) + normals.getY(last),
+        normals.getZ(first) + normals.getZ(last),
+      ).normalize();
+
+      normals.setXYZ(
+        first,
+        normal.x,
+        normal.y,
+        normal.z,
+      );
+
+      normals.setXYZ(
+        last,
+        normal.x,
+        normal.y,
+        normal.z,
+      );
+    }
+
+    normals.needsUpdate = true;
+  }
+
+  return {
+    geometry,
+    update,
+  };
+}

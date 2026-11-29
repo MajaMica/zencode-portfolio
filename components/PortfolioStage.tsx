@@ -5,6 +5,7 @@ import Experience from "@/features/chapters/Experience";
 import Hud from "@/components/navigation/Hud";
 import ScrollController from "@/components/ScrollController";
 import { CHAPTERS } from "@/features/scroll/chapters";
+import Expertise from "@/features/chapters/Expertise";
 
 import "@/styles/stage.css";
 import "@/styles/chapters.css";
@@ -12,6 +13,8 @@ import "@/styles/hero.css";
 import "@/styles/hud.css";
 import "@/styles/terminal.css";
 import "@/styles/experience.css";
+import "@/styles/expertise.css";
+import "@/styles/background.css";
 
 export default function PortfolioStage() {
   return (
@@ -21,9 +24,10 @@ export default function PortfolioStage() {
       <Hud />
 
       <div className="portfolio-stage">
-        <Hero />
-        <Experience />
-        <Terminal />
+         <Hero />
+  <Experience />
+  <Expertise />
+  <Terminal />
       </div>
 
       <div className="portfolio-scroll" aria-hidden="true">

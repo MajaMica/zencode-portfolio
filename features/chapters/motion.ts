@@ -31,7 +31,9 @@ export function createChapterMotion() {
         : Math.min(12, absolute * 12);
 
       const vertical =
-        index === 1 && !mobile ? "-50%" : "0px";
+  (index === 1 || index === 2) && !mobile
+    ? "-50%"
+    : "0px";
 
       const visible = opacity > 0.01;
       const active = Math.round(progress) === index;

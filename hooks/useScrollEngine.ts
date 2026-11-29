@@ -5,6 +5,8 @@ import { clamp, lerp } from "@/lib/math";
 import { CHAPTER_COUNT } from "@/features/scroll/chapters";
 import { createTerminalMotion } from "@/features/terminal/motion";
 import { createChapterMotion } from "@/features/chapters/motion";
+import { createBackgroundEngine } from "@/features/background/engine";
+import { createLiquidMetal } from "@/features/background/liquid-metal";
 
 export function useScrollEngine() {
   const engine = useRef({
@@ -19,18 +21,36 @@ export function useScrollEngine() {
 
   useEffect(() => {
     const state = engine.current;
+
     const updateChapters = createChapterMotion();
 
     const terminal = document.querySelector<HTMLElement>(
-      ".portfolio-terminal"
+      ".portfolio-terminal",
     );
 
     const updateTerminal = terminal
       ? createTerminalMotion(terminal)
       : null;
 
+    const canvas = document.querySelector<HTMLCanvasElement>(
+      ".portfolio-background",
+    );
+
+    const background = canvas
+      ? createBackgroundEngine(canvas)
+      : null;
+
+    const metalCanvas =
+      document.querySelector<HTMLCanvasElement>(
+        ".portfolio-metal",
+      );
+
+    const metal = metalCanvas
+      ? createLiquidMetal(metalCanvas)
+      : null;
+
     const motion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     );
 
     let frameId = 0;
@@ -55,7 +75,7 @@ export function useScrollEngine() {
     const frame = (now: number) => {
       const delta = Math.min(
         0.05,
-        (now - lastTime) / 1000
+        (now - lastTime) / 1000,
       );
 
       lastTime = now;
@@ -72,25 +92,37 @@ export function useScrollEngine() {
       state.current = lerp(
         state.current,
         state.target,
-        smoothing
+        smoothing,
       );
 
       state.activeChapter = Math.round(state.target);
 
+      background?.render(
+        state.reducedMotion ? 0 : state.time,
+        state.reducedMotion ? 0 : state.current,
+      );
+
+      metal?.render(
+        state.reducedMotion ? 0 : state.time,
+        state.reducedMotion ? 0 : state.current,
+      );
+
       updateTerminal?.(
         state.current,
         state.delta,
-        state.reducedMotion
+        state.reducedMotion,
       );
 
       updateChapters(
-        state.reducedMotion ? state.target : state.current,
         state.reducedMotion
+          ? state.target
+          : state.current,
+        state.reducedMotion,
       );
 
       document.documentElement.style.setProperty(
         "--scroll-progress",
-        String(state.current / (CHAPTER_COUNT - 1))
+        String(state.current / (CHAPTER_COUNT - 1)),
       );
 
       frameId = requestAnimationFrame(frame);
@@ -106,6 +138,7 @@ export function useScrollEngine() {
     });
 
     window.addEventListener("resize", readScroll);
+
     motion.addEventListener("change", readMotion);
 
     frameId = requestAnimationFrame(frame);
@@ -113,12 +146,15 @@ export function useScrollEngine() {
     return () => {
       cancelAnimationFrame(frameId);
 
+      metal?.dispose();
+
       window.removeEventListener("scroll", readScroll);
       window.removeEventListener("resize", readScroll);
+
       motion.removeEventListener("change", readMotion);
 
       document.documentElement.style.removeProperty(
-        "--scroll-progress"
+        "--scroll-progress",
       );
     };
   }, []);

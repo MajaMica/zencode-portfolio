@@ -1,0 +1,182 @@
+import * as THREE from "three";
+import { createEnvironment } from "./environment";
+import { createRibbonGeometry } from "./ribbon-geometry";
+import { RibbonPath } from "./ribbon-paths";
+
+export function createLiquidMetal(
+  canvas: HTMLCanvasElement,
+) {
+  let renderer: THREE.WebGLRenderer;
+
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance",
+    });
+  } catch {
+    return null;
+  }
+
+  renderer.setClearColor(0x000000, 0);
+
+  renderer.toneMapping =
+    THREE.ACESFilmicToneMapping;
+
+  renderer.toneMappingExposure = 1.2;
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(
+    35,
+    1,
+    0.1,
+    100,
+  );
+
+  camera.position.z = 10;
+
+  const environment = createEnvironment(renderer);
+
+  scene.environment = environment.texture;
+
+  const group = new THREE.Group();
+
+  scene.add(group);
+
+  const material = new THREE.MeshPhysicalMaterial({
+    color: "#b8d6e4",
+    metalness: 1,
+    roughness: 0.16,
+    envMapIntensity: 1.6,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08,
+    side: THREE.DoubleSide,
+  });
+
+  const widths = [
+    0.32,
+    0.19,
+    0.42,
+    0.13,
+    0.25,
+  ];
+
+  const ribbons = widths.map((width, index) => {
+    const ribbon = createRibbonGeometry();
+
+    const path = new RibbonPath(index);
+
+    const mesh = new THREE.Mesh(
+      ribbon.geometry,
+      material,
+    );
+
+    mesh.frustumCulled = false;
+
+    group.add(mesh);
+
+    return {
+      ribbon,
+      path,
+      mesh,
+      width,
+      thickness: width * 0.18,
+      phase: index * 1.2,
+    };
+  });
+
+  let width = 0;
+  let height = 0;
+  let dpr = 0;
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    dpr = Math.min(
+      window.devicePixelRatio || 1,
+      1.5,
+    );
+
+    renderer.setPixelRatio(dpr);
+
+    renderer.setSize(width, height, false);
+
+    camera.aspect = width / Math.max(height, 1);
+
+    camera.updateProjectionMatrix();
+  }
+
+  function render(
+    time: number,
+    progress: number,
+  ) {
+    const nextDpr = Math.min(
+      window.devicePixelRatio || 1,
+      1.5,
+    );
+
+    if (
+      width !== window.innerWidth ||
+      height !== window.innerHeight ||
+      dpr !== nextDpr
+    ) {
+      resize();
+    }
+
+    const mobile = width <= 860;
+
+    ribbons.forEach((item) => {
+      item.path.time = time;
+      item.path.progress = progress;
+      item.path.aspect = camera.aspect;
+
+      item.ribbon.update(
+        item.path,
+        time,
+        item.phase,
+        item.width,
+        item.thickness,
+      );
+    });
+
+    group.rotation.x =
+      Math.sin(time * 0.08) * 0.12;
+
+    group.rotation.y =
+      Math.sin(time * 0.06 + progress * 0.4) *
+      0.18;
+
+    group.rotation.z =
+      -0.08 + Math.sin(progress * 0.7) * 0.22;
+
+    group.position.x = mobile ? 0 : 1.4;
+
+    group.position.y =
+      (mobile ? -0.7 : -0.4) +
+      Math.sin(progress * 0.8) * 0.6;
+
+    group.scale.setScalar(mobile ? 0.7 : 1);
+
+    renderer.render(scene, camera);
+  }
+
+  function dispose() {
+    ribbons.forEach(({ ribbon }) => {
+      ribbon.geometry.dispose();
+    });
+
+    material.dispose();
+    environment.dispose();
+    renderer.dispose();
+  }
+
+  resize();
+
+  return {
+    render,
+    dispose,
+  };
+}
