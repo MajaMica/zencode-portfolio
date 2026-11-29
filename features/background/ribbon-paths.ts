@@ -17,7 +17,7 @@ export class RibbonPath extends THREE.Curve<THREE.Vector3> {
     const time = this.time;
     const progress = this.progress;
 
-    const spread = Math.max(4.5, this.aspect * 2.8);
+    const spread = Math.max(6.5, this.aspect * 4.2);
 
     const x = (t - 0.5) * spread * 2;
 

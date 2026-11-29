@@ -24,7 +24,7 @@ export function createLiquidMetal(
   renderer.toneMapping =
     THREE.ACESFilmicToneMapping;
 
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.0;
 
   const scene = new THREE.Scene();
 
@@ -45,15 +45,15 @@ export function createLiquidMetal(
 
   scene.add(group);
 
-  const material = new THREE.MeshPhysicalMaterial({
-    color: "#b8d6e4",
-    metalness: 1,
-    roughness: 0.16,
-    envMapIntensity: 1.6,
-    clearcoat: 1,
-    clearcoatRoughness: 0.08,
-    side: THREE.DoubleSide,
-  });
+ const material = new THREE.MeshPhysicalMaterial({
+  color: "#a8c4d8",
+  metalness: 1,
+  roughness: 0.21,
+  envMapIntensity: 1.45,
+  clearcoat: 1,
+  clearcoatRoughness: 0.12,
+  side: THREE.DoubleSide,
+});
 
   const widths = [
     0.32,
@@ -152,7 +152,7 @@ export function createLiquidMetal(
     group.rotation.z =
       -0.08 + Math.sin(progress * 0.7) * 0.22;
 
-    group.position.x = mobile ? 0 : 1.4;
+    group.position.x = mobile ? 0 : 1.8;
 
     group.position.y =
       (mobile ? -0.7 : -0.4) +
