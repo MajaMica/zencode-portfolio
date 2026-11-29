@@ -8,17 +8,20 @@ export function createOpticalGlass(scene: THREE.Scene) {
   scene.add(group);
 
 const material = new THREE.MeshPhysicalMaterial({
-  color: "#e4efff",
+  color: "#a6c0d6",
   metalness: 0,
-  roughness: 0.045,
+  roughness: 0.075,
   transmission: 1,
-  thickness: 0.18,
-  ior: 1.42,
-  attenuationColor: new THREE.Color("#597d99"),
-  attenuationDistance: 8,
-  envMapIntensity: 0.35,
+  thickness: 0.28,
+  ior: 1.46,
+  attenuationColor: new THREE.Color("#29445e"),
+  attenuationDistance: 1.8,
+  envMapIntensity: 0.55,
   clearcoat: 1,
-  clearcoatRoughness: 0.035,
+  clearcoatRoughness: 0.025,
+  iridescence: 0.12,
+  iridescenceIOR: 1.3,
+  iridescenceThicknessRange: [100, 260],
   side: THREE.FrontSide,
 });
 

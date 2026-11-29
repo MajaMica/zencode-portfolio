@@ -4,6 +4,7 @@ import { createRibbonGeometry } from "./ribbon-geometry";
 import { RibbonPath } from "./ribbon-paths";
 import { createOpticalGlass } from "./optical-glass";
 import { createLighting } from "./lighting";
+import { createMetalMaterials } from "./materials";
 
 export function createLiquidMetal(
   canvas: HTMLCanvasElement,
@@ -50,15 +51,7 @@ export function createLiquidMetal(
 
   scene.add(group);
 
-  const material = new THREE.MeshPhysicalMaterial({
-    color: "#a8c4d8",
-    metalness: 1,
-    roughness: 0.18,
-    envMapIntensity: 1.35,
-    clearcoat: 1,
-    clearcoatRoughness: 0.1,
-    side: THREE.DoubleSide,
-  });
+  const materials = createMetalMaterials();
 
   const widths = [
     0.32,
@@ -74,9 +67,9 @@ export function createLiquidMetal(
     const path = new RibbonPath(index);
 
     const mesh = new THREE.Mesh(
-      ribbon.geometry,
-      material,
-    );
+  ribbon.geometry,
+  materials[index],
+);
 
     mesh.frustumCulled = false;
 
@@ -166,6 +159,12 @@ export function createLiquidMetal(
       Math.sin(progress * 0.8) * 0.6;
 
     group.scale.setScalar(mobile ? 0.7 : 1);
+    scene.environmentRotation.y =
+  Math.sin(time * 0.035) * 0.22 +
+  progress * 0.045;
+
+scene.environmentRotation.x =
+  Math.sin(time * 0.025) * 0.08;
 
     lighting.update(time, progress);
 
@@ -187,7 +186,9 @@ export function createLiquidMetal(
       ribbon.geometry.dispose();
     });
 
-    material.dispose();
+    materials.forEach((material) => {
+  material.dispose();
+});
     environment.dispose();
     renderer.dispose();
   }
