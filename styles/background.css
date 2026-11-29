@@ -240,3 +240,93 @@
     animation: none;
   }
 }
+.portfolio-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portfolio-ambient > div {
+  position: absolute;
+  pointer-events: none;
+}
+
+.portfolio-background {
+  scale: 1.025;
+  translate:
+    var(--depth-code-x, 0px)
+    var(--depth-code-y, 0px);
+}
+
+.portfolio-metal {
+  opacity: 0.65;
+  scale: 1.035;
+  translate:
+    var(--depth-metal-x, 0px)
+    var(--depth-metal-y, 0px);
+}
+
+.atmosphere-glass {
+  backdrop-filter: blur(7px) saturate(120%);
+  -webkit-backdrop-filter: blur(7px) saturate(120%);
+
+  translate:
+    var(--depth-glass-x, 0px)
+    var(--depth-glass-y, 0px);
+}
+
+.atmosphere-glass-secondary {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  translate:
+    var(--depth-near-x, 0px)
+    var(--depth-near-y, 0px);
+}
+
+.atmosphere-shadow {
+  background:
+    radial-gradient(
+      ellipse at 25% 65%,
+      rgb(3 5 9 / 75%),
+      rgb(3 5 9 / 35%) 30%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 70% 40%,
+      transparent 15%,
+      rgb(2 4 8 / 55%) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(3 4 6 / 50%),
+      transparent 75%
+    );
+}
+
+@media (max-width: 860px) {
+  .portfolio-metal {
+    opacity: 0.4;
+  }
+
+  .atmosphere-glass,
+  .atmosphere-glass-secondary {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-ambient > div {
+    animation: none;
+  }
+
+  .portfolio-background,
+  .portfolio-metal,
+  .atmosphere-glass,
+  .atmosphere-glass-secondary {
+    translate: none;
+  }
+}

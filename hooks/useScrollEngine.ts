@@ -7,6 +7,7 @@ import { createTerminalMotion } from "@/features/terminal/motion";
 import { createChapterMotion } from "@/features/chapters/motion";
 import { createBackgroundEngine } from "@/features/background/engine";
 import { createLiquidMetal } from "@/features/background/liquid-metal";
+import { createDepthEngine } from "@/features/background/depth";
 
 export function useScrollEngine() {
   const engine = useRef({
@@ -21,6 +22,8 @@ export function useScrollEngine() {
 
   useEffect(() => {
     const state = engine.current;
+
+    const depth = createDepthEngine();
 
     const updateChapters = createChapterMotion();
 
@@ -97,6 +100,11 @@ export function useScrollEngine() {
 
       state.activeChapter = Math.round(state.target);
 
+      depth.update(
+        state.delta,
+        state.reducedMotion,
+      );
+
       background?.render(
         state.reducedMotion ? 0 : state.time,
         state.reducedMotion ? 0 : state.current,
@@ -146,6 +154,7 @@ export function useScrollEngine() {
     return () => {
       cancelAnimationFrame(frameId);
 
+      depth.dispose();
       metal?.dispose();
 
       window.removeEventListener("scroll", readScroll);

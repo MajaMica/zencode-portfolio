@@ -5,7 +5,7 @@ export function createEnvironment(
 ) {
   const scene = new THREE.Scene();
 
-  scene.background = new THREE.Color("#030508");
+  scene.background = new THREE.Color("#020305");
 
   function addPanel(
     color: string,
@@ -36,11 +36,14 @@ export function createEnvironment(
     scene.add(panel);
   }
 
-  addPanel("#d9efff", 4, 6, 2, [0, 5, 2]);
-  addPanel("#007ba7", 6, 3, 7, [-5, 1, 0]);
-  addPanel("#3fb2da", 3, 2, 6, [5, 0, 2]);
-  addPanel("#ff2d95", 4, 4, 2, [3, -4, 1]);
-  addPanel("#ffffff", 2, 2, 5, [0, 1, -5]);
+  addPanel("#d9efff", 3.5, 8, 0.8, [0, 5, 2]);
+  addPanel("#007ba7", 4.5, 3, 7, [-5, 1, 0]);
+  addPanel("#3fb2da", 3, 0.8, 8, [5, 0, 2]);
+  addPanel("#ff2d95", 2.8, 4, 1.2, [3, -4, 1]);
+  addPanel("#ffffff", 2.5, 0.4, 6, [0, 1, -5]);
+  addPanel("#183b65", 2, 6, 4, [-2, -3, -4]);
+  addPanel("#a8c4d8", 1.5, 5, 0.25, [2, 3, -3]);
+  addPanel("#702044", 1.2, 4, 3, [5, -2, -2]);
 
   const generator = new THREE.PMREMGenerator(
     renderer,
@@ -48,7 +51,7 @@ export function createEnvironment(
 
   const target = generator.fromScene(
     scene,
-    0.04,
+    0.025,
   );
 
   scene.traverse((object) => {

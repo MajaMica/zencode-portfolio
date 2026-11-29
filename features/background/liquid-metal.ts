@@ -2,6 +2,8 @@ import * as THREE from "three";
 import { createEnvironment } from "./environment";
 import { createRibbonGeometry } from "./ribbon-geometry";
 import { RibbonPath } from "./ribbon-paths";
+import { createOpticalGlass } from "./optical-glass";
+import { createLighting } from "./lighting";
 
 export function createLiquidMetal(
   canvas: HTMLCanvasElement,
@@ -25,6 +27,7 @@ export function createLiquidMetal(
     THREE.ACESFilmicToneMapping;
 
   renderer.toneMappingExposure = 1.0;
+  renderer.transmissionResolutionScale = 0.75;
 
   const scene = new THREE.Scene();
 
@@ -41,19 +44,21 @@ export function createLiquidMetal(
 
   scene.environment = environment.texture;
 
+  const lighting = createLighting(scene);
+
   const group = new THREE.Group();
 
   scene.add(group);
 
- const material = new THREE.MeshPhysicalMaterial({
-  color: "#a8c4d8",
-  metalness: 1,
-  roughness: 0.21,
-  envMapIntensity: 1.45,
-  clearcoat: 1,
-  clearcoatRoughness: 0.12,
-  side: THREE.DoubleSide,
-});
+  const material = new THREE.MeshPhysicalMaterial({
+    color: "#a8c4d8",
+    metalness: 1,
+    roughness: 0.18,
+    envMapIntensity: 1.35,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    side: THREE.DoubleSide,
+  });
 
   const widths = [
     0.32,
@@ -86,6 +91,8 @@ export function createLiquidMetal(
       phase: index * 1.2,
     };
   });
+
+  const glass = createOpticalGlass(scene);
 
   let width = 0;
   let height = 0;
@@ -160,10 +167,22 @@ export function createLiquidMetal(
 
     group.scale.setScalar(mobile ? 0.7 : 1);
 
+    lighting.update(time, progress);
+
+    glass.update(
+      time,
+      progress,
+      camera.aspect,
+      mobile,
+    );
+
     renderer.render(scene, camera);
   }
 
   function dispose() {
+    glass.dispose();
+    lighting.dispose();
+
     ribbons.forEach(({ ribbon }) => {
       ribbon.geometry.dispose();
     });

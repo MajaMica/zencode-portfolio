@@ -6,6 +6,15 @@ export default function Background() {
         aria-hidden="true"
       />
 
+      <div
+        className="portfolio-ambient"
+        aria-hidden="true"
+      >
+        <div className="atmosphere-blue" />
+        <div className="atmosphere-rose" />
+        <div className="atmosphere-volume" />
+      </div>
+
       <canvas
         className="portfolio-metal"
         aria-hidden="true"
@@ -15,9 +24,6 @@ export default function Background() {
         className="portfolio-atmosphere"
         aria-hidden="true"
       >
-        <div className="atmosphere-blue" />
-        <div className="atmosphere-rose" />
-        <div className="atmosphere-volume" />
         <div className="atmosphere-glass" />
         <div className="atmosphere-glass-secondary" />
         <div className="atmosphere-shadow" />
