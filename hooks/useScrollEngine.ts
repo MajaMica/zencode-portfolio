@@ -8,6 +8,7 @@ import { createChapterMotion } from "@/features/chapters/motion";
 import { createBackgroundEngine } from "@/features/background/engine";
 import { createLiquidMetal } from "@/features/background/liquid-metal";
 import { createDepthEngine } from "@/features/background/depth";
+import { setActiveChapter } from "@/features/scroll/chapter-store";
 
 export function useScrollEngine() {
   const engine = useRef({
@@ -99,6 +100,7 @@ export function useScrollEngine() {
       );
 
       state.activeChapter = Math.round(state.target);
+      setActiveChapter(Math.round(state.current));
 
       depth.update(
         state.delta,
@@ -140,6 +142,7 @@ export function useScrollEngine() {
     readScroll();
 
     state.current = state.target;
+    setActiveChapter(Math.round(state.current));
 
     window.addEventListener("scroll", readScroll, {
       passive: true,

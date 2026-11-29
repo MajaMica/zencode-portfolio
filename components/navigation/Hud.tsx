@@ -9,7 +9,8 @@ export default function Hud() {
         <span className="hud-chapter">
           01 / 07 — Identity
         </span>
-        <span>Berlin</span>
+
+        <span>Serbia · Relocating to Germany</span>
       </div>
     </header>
   );

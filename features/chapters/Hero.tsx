@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section
       className="chapter-panel identity"
-        data-chapter="0"
+      data-chapter="0"
       aria-labelledby="identity-heading"
     >
       <div className="eyebrow">
@@ -14,29 +14,42 @@ export default function Hero() {
         <span className="identity-accent">Code</span>
       </h1>
 
+      <p className="identity-statement">
+  I build software
+  <em>that has to keep working.</em>
+</p>
+
       <p className="lede">
-        Senior full-stack developer. Seven years of production
-        experience, combining purposeful engineering with
-        independent thinking. Open to engineering opportunities
-        in Germany.
+        I'm Marija, a full-stack developer with seven years
+        in production. TypeScript, Node.js, PostgreSQL and
+        React today, PHP and WooCommerce before that.
       </p>
 
       <div className="identity-meta">
-        <div>
-          Role
-          <strong>Senior Full-Stack</strong>
-        </div>
+  <div className="identity-meta-item">
+    <span className="identity-meta-index">01</span>
+    <span className="identity-meta-label">
+      Experience
+    </span>
+    <strong>7 years in production</strong>
+  </div>
 
-        <div>
-          Experience
-          <strong>7 years · production</strong>
-        </div>
+  <div className="identity-meta-item">
+    <span className="identity-meta-index">02</span>
+    <span className="identity-meta-label">
+      Engineering focus
+    </span>
+    <strong>Backend engineering</strong>
+  </div>
 
-        <div>
-          Target
-          <strong>Germany · Remote</strong>
-        </div>
-      </div>
+  <div className="identity-meta-item">
+    <span className="identity-meta-index">03</span>
+    <span className="identity-meta-label">
+      Relocation
+    </span>
+    <strong>Germany</strong>
+  </div>
+</div>
 
       <div className="scroll-cue" aria-hidden="true">
         <i />

@@ -215,3 +215,37 @@
     transform: translate3d(4vw, 67vh, 0);
   }
 }
+.terminal-section + .terminal-section {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(242 242 242 / 12%);
+}
+
+.terminal-section .command {
+  margin-bottom: 8px;
+}
+
+.terminal-section .terminal-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal-body {
+  color: rgb(242 242 242 / 88%);
+  font-weight: 400;
+}
+
+.terminal-line.command {
+  color: #a5d7e8;
+}
+
+.terminal-line.muted {
+  color: rgb(242 242 242 / 68%);
+}
+
+.terminal-id {
+  color: rgb(242 242 242 / 82%);
+}
+
+.terminal-form input::placeholder {
+  color: rgb(242 242 242 / 65%);
+}

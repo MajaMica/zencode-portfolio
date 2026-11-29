@@ -44,11 +44,14 @@
 }
 
 .lede {
-  max-width: 44ch;
-  font-size: clamp(15px, 1.15vw, 18px);
+  max-width: 48ch;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(15px, 1.05vw, 18px);
   font-weight: 400;
-  line-height: 1.7;
-  color: rgb(242 242 242 / 90%);
+  line-height: 1.85;
+  letter-spacing: 0.005em;
+  color: rgb(242 242 242 / 86%);
+  text-wrap: pretty;
 }
 
 @media (max-width: 860px) {

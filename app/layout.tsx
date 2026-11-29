@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import {
+  Manrope,
+  Geist_Mono,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -20,16 +25,17 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "ZenCode — Full-Stack Developer",
+  title:
+    "Marija Dogandzic — Full-Stack Developer | ZenCode",
   description:
-    "Independent thinking. Purposeful engineering. Full-stack development with seven years of production experience.",
+    "Full-stack developer with seven years in production. Backend services, mobile applications and large WooCommerce platforms. Based in Serbia, relocating to Germany.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${manrope.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
     >
       <body>{children}</body>
     </html>
