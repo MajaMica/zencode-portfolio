@@ -1,0 +1,36 @@
+import Background from "@/features/background/Background";
+import Terminal from "@/features/terminal/Terminal";
+import Hero from "@/features/chapters/Hero";
+import Hud from "@/components/navigation/Hud";
+import ScrollController from "@/components/ScrollController";
+import { CHAPTERS } from "@/features/scroll/chapters";
+
+import "@/styles/stage.css";
+import "@/styles/chapters.css";
+import "@/styles/hero.css";
+import "@/styles/hud.css";
+import "@/styles/terminal.css";
+
+export default function PortfolioStage() {
+  return (
+    <main className="portfolio">
+      <ScrollController />
+      <Background />
+      <Hud />
+
+      <div className="portfolio-stage">
+        <Hero />
+        <Terminal />
+      </div>
+
+      <div className="portfolio-scroll" aria-hidden="true">
+        {CHAPTERS.map((chapter) => (
+          <div
+            key={chapter.id}
+            className="scroll-chapter"
+          />
+        ))}
+      </div>
+    </main>
+  );
+}

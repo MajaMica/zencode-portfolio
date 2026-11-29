@@ -1,0 +1,35 @@
+.chapter-panel {
+  position: absolute;
+  z-index: 4;
+  will-change: transform, opacity, filter;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 400 11px var(--font-geist-mono), monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(242 242 242 / 48%);
+}
+
+.eyebrow b {
+  color: #3fb2da;
+  font-weight: 400;
+}
+
+.eyebrow::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: rgb(242 242 242 / 14%);
+}
+
+.lede {
+  max-width: 44ch;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgb(242 242 242 / 72%);
+}

@@ -1,0 +1,118 @@
+.identity {
+  left: 5.5vw;
+  bottom: 10vh;
+  width: 60vw;
+}
+
+.identity h1 {
+  font-family: var(--font-instrument-serif), serif;
+  font-weight: 400;
+  font-size: clamp(84px, 15.5vw, 250px);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  margin: 22px 0 34px;
+}
+
+.identity h1 span {
+  display: block;
+}
+
+.identity-accent {
+  padding-left: 0.62em;
+  font-style: italic;
+  background: linear-gradient(
+    100deg,
+    #f2f2f2 30%,
+    #3fb2da 78%,
+    #ffb3d6 96%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  margin-top: 28px;
+  font: 400 11px/1.6 var(--font-geist-mono), monospace;
+  letter-spacing: 0.06em;
+  color: rgb(242 242 242 / 48%);
+  text-transform: uppercase;
+}
+
+.identity-meta strong {
+  display: block;
+  font-weight: 400;
+  color: var(--foreground);
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  font: 400 10.5px var(--font-geist-mono), monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(242 242 242 / 48%);
+}
+
+.scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(#3fb2da, transparent);
+  animation: scroll-cue 2.2s infinite cubic-bezier(0.6, 0, 0.2, 1);
+  transform-origin: top;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .identity {
+    left: 20px;
+    right: 20px;
+    top: 62px;
+    bottom: auto;
+    width: auto;
+  }
+
+  .identity h1 {
+    font-size: clamp(72px, 24vw, 140px);
+    margin: 16px 0 20px;
+  }
+
+  .identity .lede {
+    font-size: 15px;
+  }
+
+  .identity-meta {
+    gap: 8px 22px;
+    margin-top: 16px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue i {
+    animation: none;
+  }
+}

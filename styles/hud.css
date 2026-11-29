@@ -1,0 +1,46 @@
+.hud {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 22px 28px;
+  pointer-events: none;
+  font: 400 11px/1.4 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(242 242 242 / 48%);
+}
+
+.hud a {
+  pointer-events: auto;
+}
+
+.hud-mark {
+  color: var(--foreground);
+  text-decoration: none;
+  letter-spacing: 0.24em;
+}
+
+.hud-mark b {
+  color: #3fb2da;
+  font-weight: 500;
+}
+
+.hud-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+}
+
+.hud-chapter {
+  color: var(--foreground);
+}
+
+@media (max-width: 860px) {
+  .hud {
+    padding: 16px 18px;
+  }
+}
