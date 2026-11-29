@@ -7,6 +7,9 @@ import { createLighting } from "./lighting";
 import { createMetalMaterials } from "./materials";
 import { createPostProcessing } from "./post-processing";
 
+const ENABLE_POST_PROCESSING: boolean = false;
+const MAX_RENDER_PIXELS = 1920 * 1080;
+
 export function createLiquidMetal(
   canvas: HTMLCanvasElement,
 ) {
@@ -16,20 +19,18 @@ export function createLiquidMetal(
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: true,
+      antialias: false,
       powerPreference: "high-performance",
+      stencil: false,
     });
   } catch {
     return null;
   }
 
   renderer.setClearColor(0x000000, 0);
-
-  renderer.toneMapping =
-    THREE.ACESFilmicToneMapping;
-
-  renderer.toneMappingExposure = 1.0;
-  renderer.transmissionResolutionScale = 0.75;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
+  renderer.transmissionResolutionScale = 0.5;
 
   const scene = new THREE.Scene();
 
@@ -47,12 +48,10 @@ export function createLiquidMetal(
   scene.environment = environment.texture;
 
   const lighting = createLighting(scene);
-
+  const materials = createMetalMaterials();
   const group = new THREE.Group();
 
   scene.add(group);
-
-  const materials = createMetalMaterials();
 
   const widths = [
     0.32,
@@ -64,7 +63,6 @@ export function createLiquidMetal(
 
   const ribbons = widths.map((width, index) => {
     const ribbon = createRibbonGeometry();
-
     const path = new RibbonPath(index);
 
     const mesh = new THREE.Mesh(
@@ -94,26 +92,40 @@ export function createLiquidMetal(
 
   let width = 0;
   let height = 0;
-  let dpr = 0;
+  let dpr = 1;
+  let mobile = false;
+  let needsResize = true;
+
+  let previousTime = -1;
+  let previousProgress = -1;
+
+  function requestResize() {
+    needsResize = true;
+  }
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = Math.max(window.innerWidth, 1);
+    height = Math.max(window.innerHeight, 1);
+
+    mobile = width <= 860;
+
+    const pixelLimit = Math.sqrt(
+      MAX_RENDER_PIXELS / (width * height),
+    );
 
     dpr = Math.min(
       window.devicePixelRatio || 1,
-      1.5,
+      mobile ? 0.85 : 1,
+      pixelLimit,
     );
 
     renderer.setPixelRatio(dpr);
-
     renderer.setSize(width, height, false);
 
-    camera.aspect = width / Math.max(height, 1);
-
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
 
-    if (width > 860) {
+    if (ENABLE_POST_PROCESSING && !mobile) {
       postProcessing ??= createPostProcessing(
         renderer,
         scene,
@@ -125,29 +137,35 @@ export function createLiquidMetal(
       postProcessing?.dispose();
       postProcessing = null;
     }
+
+    needsResize = false;
+    previousTime = -1;
+    previousProgress = -1;
   }
-function render(
-  elapsedTime: number,
-  progress: number,
-) {
-  const time = elapsedTime + 8;
 
-  const nextDpr = Math.min(
-    window.devicePixelRatio || 1,
-    1.5,
-  );
+  function render(
+    elapsedTime: number,
+    progress: number,
+  ) {
+    if (document.hidden) return;
 
-    if (
-      width !== window.innerWidth ||
-      height !== window.innerHeight ||
-      dpr !== nextDpr
-    ) {
+    if (needsResize) {
       resize();
     }
 
-    const mobile = width <= 860;
+    if (
+      elapsedTime === previousTime &&
+      progress === previousProgress
+    ) {
+      return;
+    }
 
-    ribbons.forEach((item) => {
+    previousTime = elapsedTime;
+    previousProgress = progress;
+
+    const time = elapsedTime + 8;
+
+    for (const item of ribbons) {
       item.path.time = time;
       item.path.progress = progress;
       item.path.aspect = camera.aspect;
@@ -159,14 +177,13 @@ function render(
         item.width,
         item.thickness,
       );
-    });
+    }
 
     group.rotation.x =
       Math.sin(time * 0.08) * 0.12;
 
     group.rotation.y =
-      Math.sin(time * 0.06 + progress * 0.4) *
-      0.18;
+      Math.sin(time * 0.06 + progress * 0.4) * 0.18;
 
     group.rotation.z =
       -0.08 + Math.sin(progress * 0.7) * 0.22;
@@ -203,22 +220,35 @@ function render(
   }
 
   function dispose() {
+    window.removeEventListener(
+      "resize",
+      requestResize,
+    );
+
     postProcessing?.dispose();
 
     glass.dispose();
     lighting.dispose();
 
-    ribbons.forEach(({ ribbon }) => {
-      ribbon.geometry.dispose();
-    });
+    for (const item of ribbons) {
+      item.ribbon.geometry.dispose();
+    }
 
-    materials.forEach((material) => {
+    for (const material of materials) {
       material.dispose();
-    });
+    }
 
     environment.dispose();
+
+    scene.clear();
     renderer.dispose();
   }
+
+  window.addEventListener(
+    "resize",
+    requestResize,
+    { passive: true },
+  );
 
   resize();
 
