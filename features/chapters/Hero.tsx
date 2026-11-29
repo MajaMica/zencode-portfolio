@@ -2,6 +2,7 @@ export default function Hero() {
   return (
     <section
       className="chapter-panel identity"
+        data-chapter="0"
       aria-labelledby="identity-heading"
     >
       <div className="eyebrow">

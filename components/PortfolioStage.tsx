@@ -1,6 +1,7 @@
 import Background from "@/features/background/Background";
 import Terminal from "@/features/terminal/Terminal";
 import Hero from "@/features/chapters/Hero";
+import Experience from "@/features/chapters/Experience";
 import Hud from "@/components/navigation/Hud";
 import ScrollController from "@/components/ScrollController";
 import { CHAPTERS } from "@/features/scroll/chapters";
@@ -10,6 +11,7 @@ import "@/styles/chapters.css";
 import "@/styles/hero.css";
 import "@/styles/hud.css";
 import "@/styles/terminal.css";
+import "@/styles/experience.css";
 
 export default function PortfolioStage() {
   return (
@@ -20,6 +22,7 @@ export default function PortfolioStage() {
 
       <div className="portfolio-stage">
         <Hero />
+        <Experience />
         <Terminal />
       </div>
 

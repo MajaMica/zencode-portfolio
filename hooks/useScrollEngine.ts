@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { clamp, lerp } from "@/lib/math";
 import { CHAPTER_COUNT } from "@/features/scroll/chapters";
 import { createTerminalMotion } from "@/features/terminal/motion";
+import { createChapterMotion } from "@/features/chapters/motion";
 
 export function useScrollEngine() {
   const engine = useRef({
@@ -18,13 +19,16 @@ export function useScrollEngine() {
 
   useEffect(() => {
     const state = engine.current;
-    const terminal = document.querySelector<HTMLElement>(
-  ".portfolio-terminal"
-);
+    const updateChapters = createChapterMotion();
 
-const updateTerminal = terminal
-  ? createTerminalMotion(terminal)
-  : null;
+    const terminal = document.querySelector<HTMLElement>(
+      ".portfolio-terminal"
+    );
+
+    const updateTerminal = terminal
+      ? createTerminalMotion(terminal)
+      : null;
+
     const motion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
@@ -55,7 +59,6 @@ const updateTerminal = terminal
       );
 
       lastTime = now;
-
       state.delta = delta;
 
       if (!state.reducedMotion) {
@@ -73,11 +76,17 @@ const updateTerminal = terminal
       );
 
       state.activeChapter = Math.round(state.target);
+
       updateTerminal?.(
-  state.current,
-  state.delta,
-  state.reducedMotion
-);
+        state.current,
+        state.delta,
+        state.reducedMotion
+      );
+
+      updateChapters(
+        state.reducedMotion ? state.target : state.current,
+        state.reducedMotion
+      );
 
       document.documentElement.style.setProperty(
         "--scroll-progress",

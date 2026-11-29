@@ -25,21 +25,14 @@
 }
 
 .portfolio-scroll {
-  height: 100dvh;
+  position: relative;
+  z-index: 0;
 }
 
-.portfolio-terminal {
-  position: absolute;
-  top: 35%;
-  right: 8%;
-  width: 33%;
-  height: 40%;
-  padding: 24px;
-  border: 1px solid rgb(242 242 242 / 12%);
-  border-radius: 18px;
-  background: rgb(255 255 255 / 3%);
-  backdrop-filter: blur(24px);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 13px;
-  color: var(--cerulean);
+.scroll-chapter {
+  height: 150vh;
+}
+
+.scroll-chapter:last-child {
+  height: 100vh;
 }
