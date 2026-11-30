@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CHAPTERS, CHAPTER_COUNT } from "@/features/scroll/chapters";
@@ -74,7 +75,7 @@ export default function Hud() {
       data-chapter-index={activeChapter}
       data-index-open={opened}
     >
-      <a
+      <Link
         className="hud-mark"
         href="/"
         onClick={(event) => {
@@ -90,7 +91,7 @@ export default function Hud() {
           priority
           className="hud-logo"
         />
-      </a>
+      </Link>
 
       <div className="hud-mobile-chapter">
         <span>{current}</span>

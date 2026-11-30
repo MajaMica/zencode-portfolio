@@ -20,7 +20,7 @@ export default function Hero() {
 </p>
 
       <p className="lede">
-        I'm Marija, a full-stack developer with seven years
+        I&apos;m Marija, a full-stack developer with seven years
         in production. TypeScript, Node.js, PostgreSQL and
         React today, PHP and WooCommerce before that.
       </p>
