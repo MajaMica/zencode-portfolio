@@ -6,8 +6,6 @@ import { createMobileScroll } from "@/features/scroll/mobile";
 import { CHAPTER_COUNT } from "@/features/scroll/chapters";
 import { createTerminalMotion } from "@/features/terminal/motion";
 import { createChapterMotion } from "@/features/chapters/motion";
-import { createBackgroundEngine } from "@/features/background/engine";
-import { createLiquidMetal } from "@/features/background/liquid-metal";
 import { createDepthEngine } from "@/features/background/depth";
 import { setActiveChapter } from "@/features/scroll/chapter-store";
 
@@ -63,18 +61,51 @@ export function useScrollEngine() {
       ".portfolio-background",
     );
 
-    const background = canvas
-      ? createBackgroundEngine(canvas)
-      : null;
+    const metalCanvas = document.querySelector<HTMLCanvasElement>(
+      ".portfolio-metal",
+    );
 
-    const metalCanvas =
-      document.querySelector<HTMLCanvasElement>(
-        ".portfolio-metal",
-      );
+    let background: ReturnType<
+      typeof import("@/features/background/engine").createBackgroundEngine
+    > = null;
 
-    const metal = metalCanvas
-      ? createLiquidMetal(metalCanvas)
-      : null;
+    let metal: ReturnType<
+      typeof import("@/features/background/liquid-metal").createLiquidMetal
+    > | null = null;
+
+    let disposed = false;
+
+    const initializeBackground = async () => {
+      if (!canvas || disposed) return;
+
+      try {
+        const { createBackgroundEngine } = await import(
+          "@/features/background/engine"
+        );
+
+        if (!disposed) {
+          background = createBackgroundEngine(canvas);
+        }
+      } catch (error) {
+        console.error("Background initialization failed", error);
+      }
+    };
+
+    const initializeMetal = async () => {
+      if (!metalCanvas || disposed) return;
+
+      try {
+        const { createLiquidMetal } = await import(
+          "@/features/background/liquid-metal"
+        );
+
+        if (!disposed) {
+          metal = createLiquidMetal(metalCanvas);
+        }
+      } catch (error) {
+        console.error("Metal initialization failed", error);
+      }
+    };
 
     const motion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -82,6 +113,8 @@ export function useScrollEngine() {
 
     let frameId = 0;
     let lastTime = performance.now();
+    let lastBackgroundFrame = -Infinity;
+    let lastMetalFrame = -Infinity;
 
     const readScroll = () => {
       const total =
@@ -135,15 +168,30 @@ export function useScrollEngine() {
         state.reducedMotion,
       );
 
-      background?.render(
-        state.reducedMotion ? 0 : state.time,
-        state.reducedMotion ? 0 : state.current,
-      );
+      const backgroundInterval = 1000 / (mobile.matches ? 24 : 30);
+      const metalInterval = 1000 / (mobile.matches ? 30 : 60);
 
-      metal?.render(
-        state.reducedMotion ? 0 : state.time,
-        state.reducedMotion ? 0 : state.current,
-      );
+      const renderTime = state.reducedMotion ? 0 : state.time;
+      const renderProgress = state.reducedMotion ? 0 : state.current;
+
+      const backgroundElapsed = now - lastBackgroundFrame;
+      const metalElapsed = now - lastMetalFrame;
+
+      if (background && backgroundElapsed >= backgroundInterval - 0.5) {
+        background.render(renderTime, renderProgress);
+
+        lastBackgroundFrame = Number.isFinite(lastBackgroundFrame)
+          ? now - (Math.max(0, backgroundElapsed) % backgroundInterval)
+          : now;
+      }
+
+      if (metal && metalElapsed >= metalInterval - 0.5) {
+        metal.render(renderTime, renderProgress);
+
+        lastMetalFrame = Number.isFinite(lastMetalFrame)
+          ? now - (Math.max(0, metalElapsed) % metalInterval)
+          : now;
+      }
 
       if (!mobile.matches) {
         updateTerminal?.(
@@ -196,7 +244,20 @@ export function useScrollEngine() {
 
     frameId = requestAnimationFrame(frame);
 
+    let metalTimer = 0;
+
+    const backgroundTimer = window.setTimeout(() => {
+      void initializeBackground();
+
+      metalTimer = window.setTimeout(() => {
+        void initializeMetal();
+      }, 100);
+    }, 0);
+
     return () => {
+      disposed = true;
+      window.clearTimeout(backgroundTimer);
+      window.clearTimeout(metalTimer);
       cancelAnimationFrame(frameId);
       mobile.removeEventListener("change", readLayout);
       resetLayout();

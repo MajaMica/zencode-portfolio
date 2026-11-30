@@ -8,6 +8,25 @@ export function createRibbonGeometry(
 
   const stride = radialSegments + 1;
 
+  const radialCos = new Float64Array(stride);
+  const radialSin = new Float64Array(stride);
+  const tapers = new Float64Array(segments + 1);
+
+  for (let j = 0; j <= radialSegments; j++) {
+    const angle = (j / radialSegments) * Math.PI * 2;
+
+    radialCos[j] = Math.cos(angle);
+    radialSin[j] = Math.sin(angle);
+  }
+
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+
+    tapers[i] =
+      0.12 +
+      0.88 * Math.pow(Math.sin(Math.PI * t), 0.65);
+  }
+
   const positions = new Float32Array(
     (segments + 1) * stride * 3,
   );
@@ -86,9 +105,7 @@ export function createRibbonGeometry(
       normal.applyAxisAngle(tangent, twist);
       binormal.applyAxisAngle(tangent, twist);
 
-      const taper =
-        0.12 +
-        0.88 * Math.pow(Math.sin(Math.PI * t), 0.65);
+      const taper = tapers[i];
 
       const variation =
         0.8 +
@@ -99,20 +116,19 @@ export function createRibbonGeometry(
       const radiusY = thickness * taper;
 
       for (let j = 0; j <= radialSegments; j++) {
-        const angle =
-          (j / radialSegments) * Math.PI * 2;
+        const x = radialCos[j] * radiusX;
+        const y = radialSin[j] * radiusY;
 
-        const x = Math.cos(angle) * radiusX;
-        const y = Math.sin(angle) * radiusY;
+        const index = (i * stride + j) * 3;
 
-        const index = i * stride + j;
+        positions[index] =
+          center.x + normal.x * x + binormal.x * y;
 
-        attribute.setXYZ(
-          index,
-          center.x + normal.x * x + binormal.x * y,
-          center.y + normal.y * x + binormal.y * y,
-          center.z + normal.z * x + binormal.z * y,
-        );
+        positions[index + 1] =
+          center.y + normal.y * x + binormal.y * y;
+
+        positions[index + 2] =
+          center.z + normal.z * x + binormal.z * y;
       }
     }
 

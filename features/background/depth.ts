@@ -42,6 +42,9 @@ export function createDepthEngine() {
     pointer.targetY = 0;
   }
 
+  let lastX = Number.NaN;
+  let lastY = Number.NaN;
+
   function update(
     delta: number,
     reducedMotion: boolean,
@@ -69,6 +72,21 @@ export function createDepthEngine() {
           smoothing,
         )
       : 0;
+
+    if (Math.abs(pointer.x - pointer.targetX) < 0.0001 && enabled) {
+      pointer.x = pointer.targetX;
+    }
+
+    if (Math.abs(pointer.y - pointer.targetY) < 0.0001 && enabled) {
+      pointer.y = pointer.targetY;
+    }
+
+    if (pointer.x === lastX && pointer.y === lastY) {
+      return;
+    }
+
+    lastX = pointer.x;
+    lastY = pointer.y;
 
     for (const layer of layers) {
       root.style.setProperty(
