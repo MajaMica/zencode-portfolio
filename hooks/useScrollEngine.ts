@@ -176,6 +176,10 @@ export function useScrollEngine() {
 
     mobile.addEventListener("change", readLayout);
 
+    if (mobile.matches) {
+      resetLayout();
+    }
+
     readMotion();
     readScroll();
 
