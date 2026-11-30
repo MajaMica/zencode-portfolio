@@ -15,6 +15,7 @@ import "@/styles/chapters.css";
 import "@/styles/hero.css";
 import "@/styles/hud.css";
 import "@/styles/terminal.css";
+import "@/styles/contact.css";
 import "@/styles/experience.css";
 import "@/styles/expertise.css";
 import "@/styles/architecture.css";

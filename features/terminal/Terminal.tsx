@@ -8,6 +8,7 @@ import {
   getServerChapter,
 } from "@/features/scroll/chapter-store";
 import { terminalContent } from "@/content/terminal";
+import ContactTerminal from "@/features/terminal/ContactTerminal";
 
 export default function Terminal() {
   const activeChapter = useSyncExternalStore(
@@ -18,6 +19,7 @@ export default function Terminal() {
 
   const chapter = CHAPTERS[activeChapter] ?? CHAPTERS[0];
   const content = terminalContent[chapter.id];
+  const isContact = chapter.id === "contact";
 
   return (
     <aside
@@ -40,47 +42,53 @@ export default function Terminal() {
         </span>
 
         <span className="terminal-state">
-          live
+          {isContact ? "interactive" : "live"}
         </span>
       </div>
 
-      <div
-        className="terminal-body"
-        key={chapter.id}
-      >
-        {content?.sections.map((section) => (
+      {isContact ? (
+        <ContactTerminal />
+      ) : (
+        <>
           <div
-            className="terminal-section"
-            key={section.command}
+            className="terminal-body"
+            key={chapter.id}
           >
-            <div className="terminal-line command">
-              {section.command}
-            </div>
-
-            {section.lines.map((line, index) => (
+            {content?.sections.map((section) => (
               <div
-                className="terminal-line"
-                key={index}
+                className="terminal-section"
+                key={section.command}
               >
-                {line}
+                <div className="terminal-line command">
+                  {section.command}
+                </div>
+
+                {section.lines.map((line, index) => (
+                  <div
+                    className="terminal-line"
+                    key={index}
+                  >
+                    {line}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
-        ))}
-      </div>
 
-      <div className="terminal-form">
-        <span>&gt;</span>
+          <div className="terminal-form">
+            <span>&gt;</span>
 
-        <input
-          type="text"
-          aria-label="Terminal command"
-          placeholder="type help"
-          autoComplete="off"
-          spellCheck={false}
-          disabled
-        />
-      </div>
+            <input
+              type="text"
+              aria-label="Terminal command"
+              placeholder="type help"
+              autoComplete="off"
+              spellCheck={false}
+              disabled
+            />
+          </div>
+        </>
+      )}
     </aside>
   );
 }
