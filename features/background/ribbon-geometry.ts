@@ -54,6 +54,14 @@ export function createRibbonGeometry(
   geometry.setAttribute("position", attribute);
   geometry.setIndex(indices);
 
+  const normalData = new Float32Array(positions.length);
+  const normalAttribute = new THREE.BufferAttribute(normalData, 3);
+  const triangles = geometry.getIndex()!.array;
+
+  normalAttribute.setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute("normal", normalAttribute);
+
+
   const center = new THREE.Vector3();
   const previous = new THREE.Vector3();
   const next = new THREE.Vector3();
@@ -134,36 +142,66 @@ export function createRibbonGeometry(
 
     attribute.needsUpdate = true;
 
-    geometry.computeVertexNormals();
+    normalData.fill(0);
 
-    const normals = geometry.attributes.normal;
+    for (let i = 0; i < triangles.length; i += 3) {
+      const a = triangles[i] * 3;
+      const b = triangles[i + 1] * 3;
+      const c = triangles[i + 2] * 3;
 
-    for (let i = 0; i <= segments; i++) {
-      const first = i * stride;
-      const last = first + radialSegments;
+      const cbx = positions[c] - positions[b];
+      const cby = positions[c + 1] - positions[b + 1];
+      const cbz = positions[c + 2] - positions[b + 2];
 
-      normal.set(
-        normals.getX(first) + normals.getX(last),
-        normals.getY(first) + normals.getY(last),
-        normals.getZ(first) + normals.getZ(last),
-      ).normalize();
+      const abx = positions[a] - positions[b];
+      const aby = positions[a + 1] - positions[b + 1];
+      const abz = positions[a + 2] - positions[b + 2];
 
-      normals.setXYZ(
-        first,
-        normal.x,
-        normal.y,
-        normal.z,
-      );
+      const nx = cby * abz - cbz * aby;
+      const ny = cbz * abx - cbx * abz;
+      const nz = cbx * aby - cby * abx;
 
-      normals.setXYZ(
-        last,
-        normal.x,
-        normal.y,
-        normal.z,
-      );
+      normalData[a] += nx;
+      normalData[a + 1] += ny;
+      normalData[a + 2] += nz;
+
+      normalData[b] += nx;
+      normalData[b + 1] += ny;
+      normalData[b + 2] += nz;
+
+      normalData[c] += nx;
+      normalData[c + 1] += ny;
+      normalData[c + 2] += nz;
     }
 
-    normals.needsUpdate = true;
+    for (let i = 0; i < normalData.length; i += 3) {
+      const x = normalData[i];
+      const y = normalData[i + 1];
+      const z = normalData[i + 2];
+
+      const length = Math.sqrt(x * x + y * y + z * z) || 1;
+
+      normalData[i] = x / length;
+      normalData[i + 1] = y / length;
+      normalData[i + 2] = z / length;
+    }
+
+    for (let i = 0; i <= segments; i++) {
+      const first = i * stride * 3;
+      const last = first + radialSegments * 3;
+
+      const x = normalData[first] + normalData[last];
+      const y = normalData[first + 1] + normalData[last + 1];
+      const z = normalData[first + 2] + normalData[last + 2];
+
+      const length = Math.sqrt(x * x + y * y + z * z) || 1;
+
+      normalData[first] = normalData[last] = x / length;
+      normalData[first + 1] = normalData[last + 1] = y / length;
+      normalData[first + 2] = normalData[last + 2] = z / length;
+    }
+
+    normalAttribute.needsUpdate = true;
   }
 
   return {
