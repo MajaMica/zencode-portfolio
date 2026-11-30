@@ -15,7 +15,7 @@ export const architecture = {
       id: "02",
       title: "Keep every number traceable.",
       description:
-        "My loyalty service records balance changes, making it possible to trace awarded points back to the orders that generated them.",
+        "My loyalty service records balance changes, providing a transaction history for awarded and redeemed points.",
     },
     {
       id: "03",

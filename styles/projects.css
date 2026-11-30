@@ -687,28 +687,7 @@
   }
 
   .projects-mobile-navigation {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .projects-mobile-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--projects-accent);
-    font: 400 12px var(--font-geist-mono), monospace;
-  }
-
-  .projects-mobile-controls button {
-    width: 48px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--projects-border);
-    background: rgb(10 20 28 / 45%);
-    color: var(--projects-accent);
-    font-size: 22px;
-    cursor: pointer;
+    display: none;
   }
 
   .projects-mobile-index {

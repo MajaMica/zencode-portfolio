@@ -621,19 +621,7 @@
   }
 
   .references-mobile-controls {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .references-mobile-controls button {
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--references-border);
-    background: transparent;
-    color: var(--references-accent);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 11px;
-    cursor: pointer;
+    display: none;
   }
 
   .references-mobile-viewer :is(button, a):focus-visible {
@@ -655,14 +643,22 @@
   }
 
   .references-logos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--references-accent) transparent;
+    padding-bottom: 12px;
+    overscroll-behavior-x: contain;
   }
 
   .references-logo {
+    flex: 0 0 clamp(104px, 30vw, 144px);
     height: auto;
     aspect-ratio: 1.7;
     opacity: .9;
+    scroll-snap-align: start;
   }
 
   .references-logo img {
