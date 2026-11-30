@@ -61,8 +61,8 @@ export function useScrollEngine() {
       ".portfolio-background",
     );
 
-    const metalCanvas = document.querySelector<HTMLCanvasElement>(
-      ".portfolio-metal",
+    const metalHost = document.querySelector<HTMLElement>(
+      "[data-metal-host]",
     );
 
     let background: ReturnType<
@@ -70,7 +70,7 @@ export function useScrollEngine() {
     > = null;
 
     let metal: ReturnType<
-      typeof import("@/features/background/liquid-metal").createLiquidMetal
+      typeof import("@/features/background/metal-controller").createMetalController
     > | null = null;
 
     let disposed = false;
@@ -99,15 +99,15 @@ export function useScrollEngine() {
     };
 
     const initializeMetal = async () => {
-      if (!metalCanvas || disposed) return;
+      if (!metalHost || disposed) return;
 
       try {
-        const { createLiquidMetal } = await import(
-          "@/features/background/liquid-metal"
+        const { createMetalController } = await import(
+          "@/features/background/metal-controller"
         );
 
         if (!disposed) {
-          metal = createLiquidMetal(metalCanvas, readMetalViewport());
+          metal = createMetalController(metalHost, readMetalViewport());
         }
       } catch (error) {
         console.error("Metal initialization failed", error);

@@ -15,10 +15,12 @@ export default function Background() {
         <div className="atmosphere-volume" />
       </div>
 
-      <canvas
-        className="portfolio-metal"
+      <div
+        data-metal-host
         aria-hidden="true"
-      />
+      >
+        <div className="portfolio-metal-poster" />
+      </div>
 
       <div
         className="portfolio-atmosphere"
