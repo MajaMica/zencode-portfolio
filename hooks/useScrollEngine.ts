@@ -75,6 +75,13 @@ export function useScrollEngine() {
 
     let disposed = false;
 
+    const readMetalViewport = () => ({
+      width: window.innerWidth,
+      height: window.innerHeight,
+      dpr: window.devicePixelRatio || 1,
+    });
+
+
     const initializeBackground = async () => {
       if (!canvas || disposed) return;
 
@@ -100,7 +107,7 @@ export function useScrollEngine() {
         );
 
         if (!disposed) {
-          metal = createLiquidMetal(metalCanvas);
+          metal = createLiquidMetal(metalCanvas, readMetalViewport());
         }
       } catch (error) {
         console.error("Metal initialization failed", error);
@@ -186,7 +193,11 @@ export function useScrollEngine() {
       }
 
       if (metal && metalElapsed >= metalInterval - 0.5) {
-        metal.render(renderTime, renderProgress);
+        metal.render(
+          renderTime,
+          renderProgress,
+          readMetalViewport(),
+        );
 
         lastMetalFrame = Number.isFinite(lastMetalFrame)
           ? now - (Math.max(0, metalElapsed) % metalInterval)

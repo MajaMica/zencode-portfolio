@@ -7,8 +7,15 @@ import { createLighting } from "./lighting";
 import { createMetalMaterials } from "./materials";
 import { createPostProcessing } from "./post-processing";
 
+export interface MetalViewport {
+  width: number;
+  height: number;
+  dpr: number;
+}
+
 export function createLiquidMetal(
-  canvas: HTMLCanvasElement,
+  canvas: HTMLCanvasElement | OffscreenCanvas,
+  viewport: MetalViewport,
 ) {
   let renderer: THREE.WebGLRenderer;
 
@@ -96,14 +103,10 @@ export function createLiquidMetal(
   let height = 0;
   let dpr = 0;
 
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    dpr = Math.min(
-      window.devicePixelRatio || 1,
-      1.5,
-    );
+  function resize(viewport: MetalViewport) {
+    width = viewport.width;
+    height = viewport.height;
+    dpr = Math.min(viewport.dpr, 1.5);
 
     renderer.setPixelRatio(dpr);
 
@@ -129,20 +132,18 @@ export function createLiquidMetal(
 function render(
   elapsedTime: number,
   progress: number,
+  viewport: MetalViewport,
 ) {
   const time = elapsedTime + 8;
 
-  const nextDpr = Math.min(
-    window.devicePixelRatio || 1,
-    1.5,
-  );
+  const nextDpr = Math.min(viewport.dpr, 1.5);
 
     if (
-      width !== window.innerWidth ||
-      height !== window.innerHeight ||
+      width !== viewport.width ||
+      height !== viewport.height ||
       dpr !== nextDpr
     ) {
-      resize();
+      resize(viewport);
     }
 
     const mobile = width <= 860;
@@ -220,7 +221,7 @@ function render(
     renderer.dispose();
   }
 
-  resize();
+  resize(viewport);
 
   return {
     render,
