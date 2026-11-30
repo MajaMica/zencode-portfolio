@@ -4,7 +4,7 @@ export const CHAPTERS = [
   { id: "expertise", name: "Expertise", path: "~/stack" },
   { id: "architecture", name: "Architecture", path: "~/architecture" },
   { id: "projects", name: "Projects", path: "~/cases" },
-  { id: "experiments", name: "Experiments", path: "~/lab" },
+  { id: "references", name: "References", path: "~/references" },
   { id: "contact", name: "Contact", path: "~/contact" },
 ] as const;
 

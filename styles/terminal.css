@@ -225,7 +225,8 @@
 }
 
 .portfolio-terminal[data-terminal-chapter="architecture"],
-.portfolio-terminal[data-terminal-chapter="projects"] {
+.portfolio-terminal[data-terminal-chapter="projects"],
+.portfolio-terminal[data-terminal-chapter="references"] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

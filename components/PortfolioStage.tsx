@@ -5,6 +5,7 @@ import Experience from "@/features/chapters/Experience";
 import Expertise from "@/features/chapters/Expertise";
 import Architecture from "@/features/chapters/Architecture";
 import Projects from "@/features/chapters/Projects";
+import References from "@/features/chapters/References";
 import Hud from "@/components/navigation/Hud";
 import ScrollController from "@/components/ScrollController";
 import { CHAPTERS } from "@/features/scroll/chapters";
@@ -18,6 +19,7 @@ import "@/styles/experience.css";
 import "@/styles/expertise.css";
 import "@/styles/architecture.css";
 import "@/styles/projects.css";
+import "@/styles/references.css";
 import "@/styles/background.css";
 
 export default function PortfolioStage() {
@@ -33,6 +35,7 @@ export default function PortfolioStage() {
         <Expertise />
         <Architecture />
         <Projects />
+        <References />
         <Terminal />
       </div>
 
