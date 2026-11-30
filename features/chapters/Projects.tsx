@@ -244,6 +244,7 @@ export default function Projects() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const displayRef = useRef<HTMLDivElement>(null);
+  const mobileIdentityRef = useRef<HTMLDivElement>(null);
 
   const project = projects[activeProject];
   const media = project.media[activeMedia];
@@ -277,6 +278,17 @@ export default function Projects() {
     setActiveDetail("overview");
 
     displayRef.current?.scrollTo({ top: 0 });
+
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      const identity = mobileIdentityRef.current;
+
+      if (identity && identity.getBoundingClientRect().top < 120) {
+        identity.scrollIntoView({
+          block: "start",
+          behavior: "instant",
+        });
+      }
+    }
   }
 
   function selectMedia(index: number) {
@@ -329,6 +341,42 @@ export default function Projects() {
           actual status.
         </p>
 
+        <div className="projects-mobile-navigation">
+          <div className="projects-mobile-controls">
+            <button
+              type="button"
+              aria-label="Previous project"
+              onClick={() =>
+                selectProject(
+                  (activeProject - 1 + projects.length) % projects.length
+                )
+              }
+            >
+              ←
+            </button>
+
+            <span aria-live="polite">
+              {String(activeProject + 1).padStart(2, "0")}
+              {" / "}
+              {String(projects.length).padStart(2, "0")}
+            </span>
+
+            <button
+              type="button"
+              aria-label="Next project"
+              onClick={() =>
+                selectProject(
+                  (activeProject + 1) % projects.length
+                )
+              }
+            >
+              →
+            </button>
+          </div>
+
+
+        </div>
+
         <div
           className="projects-list"
           role="group"
@@ -370,6 +418,32 @@ export default function Projects() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div
+            className="projects-mobile-index"
+            role="group"
+            aria-label="Select project"
+          >
+            {projects.map((item, index) => (
+              <button
+                type="button"
+                key={item.id}
+                aria-label={item.name}
+                aria-pressed={activeProject === index}
+                onClick={() => selectProject(index)}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </button>
+            ))}
+          </div>
+
+      <div
+        className="projects-mobile-identity"
+        ref={mobileIdentityRef}
+      >
+        <span>{project.category}</span>
+        <strong>{project.name}</strong>
       </div>
 
       <div

@@ -109,41 +109,47 @@
 }
 
 @media (max-width: 860px) {
-  .experience {
-    left: 20px;
-    right: 20px;
-    top: 62px;
-    width: auto;
-    transform: translate3d(30px, 0, 0);
+  .portfolio-stage > .experience {
+    padding: 48px 24px 40px;
   }
 
   .experience h2 {
-    font-size: clamp(38px, 10vw, 72px);
-    margin: 12px 0 16px;
-  }
-
-  .experience .lede {
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: clamp(44px, 13vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 20px 0 24px;
   }
 
   .experience-sections {
-    margin-top: 16px;
+    margin-top: 32px;
   }
 
   .experience-entry {
-    grid-template-columns: 18px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-    padding: 10px 0;
+    padding: 24px 0 28px;
+    border-top-color: rgb(242 242 242 / 22%);
+  }
+
+  .experience-entry::before {
+    width: 32px;
+  }
+
+  .experience-index {
+    padding-top: 0;
+    font-size: 11px;
+    letter-spacing: 0.12em;
   }
 
   .experience-entry-content h3 {
-    font-size: 21px;
-    margin-bottom: 5px;
+    font-size: clamp(27px, 7.5vw, 38px);
+    line-height: 1.12;
+    margin-bottom: 12px;
   }
 
   .experience-entry-content p {
-    font-size: 12px;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgb(242 242 242 / 92%);
   }
 }

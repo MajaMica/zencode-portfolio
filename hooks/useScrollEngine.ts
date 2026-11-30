@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { clamp, lerp } from "@/lib/math";
+import { createMobileScroll } from "@/features/scroll/mobile";
 import { CHAPTER_COUNT } from "@/features/scroll/chapters";
 import { createTerminalMotion } from "@/features/terminal/motion";
 import { createChapterMotion } from "@/features/chapters/motion";
@@ -27,6 +28,28 @@ export function useScrollEngine() {
     const depth = createDepthEngine();
 
     const updateChapters = createChapterMotion();
+    const mobileScroll = createMobileScroll();
+    const mobile = window.matchMedia("(max-width: 860px)");
+
+    const resetLayout = () => {
+      document.querySelectorAll<HTMLElement>("[data-chapter]").forEach((panel) => {
+        panel.style.removeProperty("opacity");
+        panel.style.removeProperty("visibility");
+        panel.style.removeProperty("transform");
+        panel.style.removeProperty("filter");
+        panel.style.removeProperty("pointer-events");
+        panel.inert = false;
+      });
+
+      const terminal = document.querySelector<HTMLElement>(".portfolio-terminal");
+
+      if (terminal) {
+        ["width", "height", "border-radius", "transform",
+          "--terminal-angle", "--terminal-sheen"].forEach((property) => {
+          terminal.style.removeProperty(property);
+        });
+      }
+    };
 
     const terminal = document.querySelector<HTMLElement>(
       ".portfolio-terminal",
@@ -68,8 +91,9 @@ export function useScrollEngine() {
       state.progress =
         total > 0 ? clamp(window.scrollY / total) : 0;
 
-      state.target =
-        state.progress * (CHAPTER_COUNT - 1);
+      state.target = mobile.matches
+        ? mobileScroll.read()
+        : state.progress * (CHAPTER_COUNT - 1);
     };
 
     const readMotion = () => {
@@ -100,7 +124,11 @@ export function useScrollEngine() {
       );
 
       state.activeChapter = Math.round(state.target);
-      setActiveChapter(Math.round(state.current));
+      setActiveChapter(
+        mobile.matches
+          ? Math.floor(state.target)
+          : Math.round(state.current),
+      );
 
       depth.update(
         state.delta,
@@ -117,18 +145,20 @@ export function useScrollEngine() {
         state.reducedMotion ? 0 : state.current,
       );
 
-      updateTerminal?.(
-        state.current,
-        state.delta,
-        state.reducedMotion,
-      );
+      if (!mobile.matches) {
+        updateTerminal?.(
+          state.current,
+          state.delta,
+          state.reducedMotion,
+        );
 
-      updateChapters(
-        state.reducedMotion
-          ? state.target
-          : state.current,
-        state.reducedMotion,
-      );
+        updateChapters(
+          state.reducedMotion
+            ? state.target
+            : state.current,
+          state.reducedMotion,
+        );
+      }
 
       document.documentElement.style.setProperty(
         "--scroll-progress",
@@ -137,6 +167,14 @@ export function useScrollEngine() {
 
       frameId = requestAnimationFrame(frame);
     };
+
+    const readLayout = () => {
+      resetLayout();
+      readScroll();
+      state.current = state.target;
+    };
+
+    mobile.addEventListener("change", readLayout);
 
     readMotion();
     readScroll();
@@ -156,6 +194,8 @@ export function useScrollEngine() {
 
     return () => {
       cancelAnimationFrame(frameId);
+      mobile.removeEventListener("change", readLayout);
+      resetLayout();
 
       depth.dispose();
       metal?.dispose();

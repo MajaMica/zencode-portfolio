@@ -223,66 +223,6 @@
   }
 }
 
-@media (max-width: 860px) {
-  .architecture {
-    left: 20px;
-    right: 20px;
-    top: 62px;
-    bottom: auto;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .architecture h2 {
-    margin: 12px 0 16px;
-    font-size: clamp(38px, 10vw, 72px);
-  }
-
-  .architecture .lede {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .architecture-principles {
-    margin-top: 12px;
-  }
-
-  .architecture-principle {
-    padding: 8px 0;
-    gap: 8px;
-  }
-
-  .architecture-principle h3 {
-    font-size: 20px;
-  }
-
-  .architecture-principle p {
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .architecture-diagram {
-    height: 180px;
-    margin: 12px 0;
-  }
-
-  .architecture-node {
-    gap: 4px;
-    padding: 5px;
-  }
-
-  .architecture-node strong {
-    font-size: 16px;
-  }
-
-  .architecture-node span {
-    font-size: 8px;
-  }
-
-  .architecture-system-footer strong {
-    font-size: 20px;
-  }
-}
 .architecture-switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -414,21 +354,122 @@
 }
 
 @media (max-width: 860px) {
-  .architecture-switch button {
-    font-size: 10px;
-    padding: 9px 5px;
+  .portfolio-stage > .architecture {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
   }
 
-  .architecture-connection-label {
-    font-size: 7px;
+  .architecture-copy > .eyebrow,
+  .architecture-copy > .lede {
+    display: none;
   }
 
-  .architecture-links {
-    gap: 8px 12px;
+  .architecture h2 {
+    font-size: clamp(36px, 10vw, 52px);
+    line-height: 1;
+    margin: 0 0 28px;
+  }
+
+  .architecture-principles {
+    margin-top: 0;
+  }
+
+  .architecture-principle {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+    padding: 20px 0;
+  }
+
+  .architecture-principle > span {
+    font-size: 11px;
+  }
+
+  .architecture-principle h3 {
+    font-size: clamp(24px, 6.5vw, 32px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .architecture-principle p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgb(242 242 242 / 92%);
+  }
+
+  .architecture-system {
+    max-width: none;
+    min-width: 0;
   }
 
   .architecture-system::before {
-    inset: -20px -12px;
+    inset: -24px -16px;
+  }
+
+  .architecture-system-header {
+    font-size: 11px;
+    padding-bottom: 18px;
+  }
+
+  .architecture-switch {
+    margin-top: 12px;
+  }
+
+  .architecture-switch button {
+    min-height: 52px;
+    font-size: 11px;
+    gap: 6px;
+    padding: 10px 4px;
+    user-select: none;
+  }
+
+  .architecture-diagram {
+    height: clamp(290px, 80vw, 380px);
+    margin: 28px 0;
+  }
+
+  .architecture-node {
+    gap: 6px;
+    padding: 6px;
+    box-sizing: border-box;
+  }
+
+  .architecture-node strong {
+    font-size: clamp(18px, 4.8vw, 23px);
+  }
+
+  .architecture-node span {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .architecture-connection-label {
+    font-size: 9px;
+  }
+
+  .architecture-system-footer {
+    gap: 12px;
+    padding-top: 20px;
+  }
+
+  .architecture-system-footer strong {
+    font-size: 30px;
+  }
+
+  .architecture-system-footer > span {
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgb(242 242 242 / 88%);
+  }
+
+  .architecture-links {
+    gap: 8px 18px;
+  }
+
+  .architecture-links a {
+    font-size: 11px;
   }
 }
 

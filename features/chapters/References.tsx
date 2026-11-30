@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import {
   references,
@@ -10,6 +10,22 @@ import {
 export default function References() {
   const [activeReference, setActiveReference] = useState(0);
   const selected = references[activeReference];
+
+  const mobileContentRef = useRef<HTMLDivElement>(null);
+
+  function selectMobileReference(index: number) {
+    setActiveReference(index);
+
+    const content = mobileContentRef.current;
+
+    if (content && content.getBoundingClientRect().top < 132) {
+      content.scrollIntoView({
+        block: "start",
+        behavior: "instant",
+      });
+    }
+  }
+
 
   return (
     <section
@@ -71,6 +87,76 @@ export default function References() {
                 </span>
               </figcaption>
             </figure>
+          </div>
+        </div>
+
+        <div className="references-mobile-viewer">
+          <div className="references-mobile-index">
+            {references.map((reference, index) => (
+              <button
+                type="button"
+                key={reference.document}
+                aria-label={reference.name}
+                aria-pressed={activeReference === index}
+                onClick={() => selectMobileReference(index)}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </button>
+            ))}
+          </div>
+
+          <div className="references-mobile-content" ref={mobileContentRef} aria-live="polite">
+            <div className="references-mobile-meta">
+              <span>Signed reference</span>
+              <span>
+                {String(activeReference + 1).padStart(2, "0")}
+                {" / "}
+                {String(references.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            <div className="references-mobile-record" key={selected.document}>
+              <h3>{selected.name}</h3>
+              <div className="references-mobile-role">{selected.role}</div>
+              <div className="references-mobile-period">{selected.period}</div>
+
+              <figure>
+                <blockquote>“{selected.quote}”</blockquote>
+                <figcaption>
+                  <strong>{selected.person}</strong>
+                  <span>{selected.position}</span>
+                </figcaption>
+              </figure>
+
+              <a
+                className="references-mobile-pdf"
+                href={`/documents/references/${selected.document}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Original signed recommendation</span>
+                <span>PDF ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="references-mobile-controls">
+            <button
+              type="button"
+              onClick={() => setActiveReference((current) =>
+                (current - 1 + references.length) % references.length
+              )}
+            >
+              ← Previous
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveReference((current) =>
+                (current + 1) % references.length
+              )}
+            >
+              Next →
+            </button>
           </div>
         </div>
 

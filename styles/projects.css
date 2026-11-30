@@ -652,80 +652,281 @@
   }
 }
 
+.projects-mobile-navigation,
+.projects-mobile-index,
+.projects-mobile-identity {
+  display: none;
+}
+
 @media (max-width: 860px) {
-  .projects {
-    left: 20px;
-    right: 20px;
-    top: 62px;
-    bottom: 24px;
-    display: block;
-    overflow-y: auto;
-    scrollbar-width: thin;
+  .portfolio-stage > .projects {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    overflow: visible;
   }
 
   .projects-navigation,
   .projects-display {
     max-height: none;
+    min-width: 0;
     overflow: visible;
   }
 
-  .projects h2 {
-    font-size: clamp(38px, 10vw, 72px);
-    margin: 12px 0 16px;
-  }
-
+  .projects-navigation > .eyebrow,
+  .projects-navigation > .lede,
   .projects-list {
-    margin: 18px 0 24px;
+    display: none;
   }
 
-  .projects-list button {
-    min-height: 48px;
+  .projects h2 {
+    font-size: clamp(34px, 10vw, 58px);
+    line-height: 1;
+    margin: 0 0 24px;
   }
 
-  .projects-list-name strong {
-    font-size: 23px;
+  .projects-mobile-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .projects-mobile-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--projects-accent);
+    font: 400 12px var(--font-geist-mono), monospace;
+  }
+
+  .projects-mobile-controls button {
+    width: 48px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--projects-border);
+    background: rgb(10 20 28 / 45%);
+    color: var(--projects-accent);
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .projects-mobile-index {
+    position: sticky;
+    top: 60px;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    margin: -8px -24px 0;
+    padding: 6px 24px 4px;
+    background: #0a1119;
+    border-bottom: 1px solid rgb(242 242 242 / 15%);
+  }
+
+  .projects-mobile-index button {
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    border-top: 2px solid rgb(242 242 242 / 15%);
+    background: transparent;
+    color: rgb(242 242 242 / 65%);
+    font: 400 11px var(--font-geist-mono), monospace;
+    cursor: pointer;
+  }
+
+  .projects-mobile-index button[aria-pressed="true"] {
+    border-top-color: #3fb2da;
+    background: linear-gradient(
+      180deg,
+      rgb(63 178 218 / 12%),
+      transparent
+    );
+    color: #a5d7e8;
+  }
+
+  .projects-mobile-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+    scroll-margin-top: 132px;
+  }
+
+  .projects-mobile-identity > span {
+    color: var(--projects-accent);
+    font: 400 11px var(--font-geist-mono), monospace;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  .projects-mobile-identity > strong {
+    font-family: var(--font-instrument-serif), serif;
+    font-size: clamp(36px, 10vw, 54px);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .projects-display {
+    padding: 0;
+  }
+
+  .projects-display::before {
+    background: radial-gradient(
+      ellipse at center,
+      rgb(5 8 12 / 35%),
+      rgb(5 8 12 / 15%) 65%,
+      transparent 100%
+    );
   }
 
   .projects-media {
-    height: clamp(200px, 34vh, 360px);
+    background: rgb(7 11 17 / 40%);
+  }
+
+  .projects-display-header {
+    padding-bottom: 14px;
+    font-size: 11px;
+  }
+
+  .projects-display-header > span:last-child {
+    display: none;
+  }
+
+  .projects-media {
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 
   .projects-phones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
     height: clamp(440px, 125vw, 680px);
+    aspect-ratio: auto;
   }
 
   .projects-mosaic {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
     height: clamp(340px, 95vw, 520px);
+    aspect-ratio: auto;
   }
 
-  .projects-display {
-    padding: 2px;
+  .projects-flow-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 180px;
+    aspect-ratio: auto;
+    padding: 4px;
+    overflow: hidden;
+  }
+
+  .projects-diagram {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .projects-media-caption {
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .projects-gallery-controls {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .projects-gallery-controls button {
+    min-height: 44px;
+    min-width: 36px;
+  }
+
+  .projects-thumbnails {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .projects-thumbnails button {
+    flex-basis: 76px;
+    height: 52px;
+  }
+
+  .projects-details {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .projects-project-name {
+    display: none;
+  }
+
+  .projects-details h3 {
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.08;
+    margin: 0 0 14px;
+  }
+
+  .projects-detail-tabs {
+    gap: 0;
+    border-bottom: 1px solid var(--projects-border);
+  }
+
+  .projects-detail-tabs button {
+    flex: 1;
+    min-height: 48px;
+    font-size: 12px;
+  }
+
+  .projects-detail-content {
+    padding-top: 16px;
   }
 
   .projects-description {
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.75;
   }
 
   .projects-evidence {
-    font-size: 12px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .projects-technologies {
+    margin-top: 20px;
+    gap: 6px 0;
+  }
+
+  .projects-technologies li {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .projects-links {
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .projects-links a {
+    flex: 1 1 100%;
+    min-height: 48px;
+    text-align: center;
   }
 
   .projects-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
   }
 
-  .projects-flow-media {
-    height: auto;
-    min-height: 180px;
-    padding: 4px;
+  .projects-metric strong {
+    font-size: 36px;
   }
 
-  .projects-diagram {
-    height: auto;
+  .projects-metric span {
+    font-size: 11px;
   }
 
   .projects-lightbox {

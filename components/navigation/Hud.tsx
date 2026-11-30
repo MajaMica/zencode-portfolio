@@ -92,6 +92,11 @@ export default function Hud() {
         />
       </a>
 
+      <div className="hud-mobile-chapter">
+        <span>{current}</span>
+        <span>{chapter.name}</span>
+      </div>
+
       <nav
         className="hud-navigation"
         aria-label="Portfolio navigation"
@@ -165,6 +170,10 @@ export default function Hud() {
       <div className="hud-status">
         <span className="hud-chapter">
           {current} / {total} — {chapter.name}
+        </span>
+
+        <span className="hud-mobile-count">
+          {current} / {total}
         </span>
 
         <span className="hud-location">

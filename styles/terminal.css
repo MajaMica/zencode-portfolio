@@ -250,3 +250,9 @@
     transition: none;
   }
 }
+
+@media (max-width: 860px) {
+  .portfolio-stage > .portfolio-terminal {
+    display: none;
+  }
+}

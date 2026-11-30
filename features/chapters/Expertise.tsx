@@ -1,6 +1,39 @@
+"use client";
+
+import { useRef, useState } from "react";
 import { expertise } from "@/content/expertise";
 
 export default function Expertise() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [activeArea, setActiveArea] = useState(0);
+
+  const navigateToArea = (index: number) => {
+    const grid = gridRef.current;
+
+    if (!grid) return;
+
+    grid.scrollTo({
+      left: index * grid.clientWidth,
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches ? "instant" : "smooth",
+    });
+  };
+
+  const handleScroll = () => {
+    const grid = gridRef.current;
+
+    if (!grid || !grid.clientWidth) return;
+
+    const index = Math.round(
+      grid.scrollLeft / grid.clientWidth
+    );
+
+    setActiveArea(
+      Math.max(0, Math.min(index, expertise.areas.length - 1))
+    );
+  };
+
   return (
     <section
       className="chapter-panel expertise"
@@ -21,9 +54,33 @@ export default function Expertise() {
         {expertise.introduction}
       </p>
 
-      <div className="expertise-grid">
+      <nav
+        className="expertise-navigation"
+        aria-label="Expertise areas"
+      >
+        {expertise.areas.map((area, index) => (
+          <button
+            type="button"
+            key={area.id}
+            className={activeArea === index ? "is-active" : ""}
+            aria-label={area.title}
+            aria-current={activeArea === index ? "true" : undefined}
+            aria-controls={`expertise-area-${area.id}`}
+            onClick={() => navigateToArea(index)}
+          >
+            {area.id}
+          </button>
+        ))}
+      </nav>
+
+      <div
+        className="expertise-grid"
+        ref={gridRef}
+        onScroll={handleScroll}
+      >
         {expertise.areas.map((area) => (
           <article
+            id={`expertise-area-${area.id}`}
             className={`expertise-area expertise-area-${area.id}`}
             key={area.id}
           >
@@ -45,6 +102,14 @@ export default function Expertise() {
             </ul>
           </article>
         ))}
+      </div>
+
+      <div className="expertise-pagination">
+        <span>Swipe to explore</span>
+
+        <span>
+          {expertise.areas[activeArea].id} / {String(expertise.areas.length).padStart(2, "0")}
+        </span>
       </div>
 
       <div className="expertise-learning">

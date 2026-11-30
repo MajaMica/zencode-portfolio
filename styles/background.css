@@ -318,15 +318,29 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-ambient > div {
-    animation: none;
+@media (max-width: 860px) {
+  .portfolio-metal {
+    opacity: 0.36;
   }
 
-  .portfolio-background,
-  .portfolio-metal,
   .atmosphere-glass,
   .atmosphere-glass-secondary {
-    translate: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .atmosphere-shadow {
+    background:
+      radial-gradient(
+        ellipse at 75% 45%,
+        transparent 10%,
+        rgb(3 5 9 / 30%) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgb(3 5 9 / 38%),
+        rgb(3 5 9 / 12%) 65%,
+        rgb(3 5 9 / 24%)
+      );
   }
 }

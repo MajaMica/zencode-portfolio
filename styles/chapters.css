@@ -58,4 +58,40 @@
   .chapter-panel::before {
     inset: -8% -10%;
   }
+
+  .portfolio-stage > .chapter-panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 40px 24px;
+    box-sizing: border-box;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    filter: none;
+    will-change: auto;
+    scroll-margin-top: 72px;
+  }
+
+  .portfolio-stage > .identity {
+    min-height: 100svh;
+    padding-top: 88px;
+  }
+
+  .portfolio-stage .chapter-panel .lede {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgb(242 242 242 / 94%);
+  }
+
+  .chapter-panel .eyebrow {
+    font-size: 12px;
+    color: rgb(242 242 242 / 85%);
+  }
 }

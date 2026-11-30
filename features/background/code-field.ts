@@ -38,14 +38,15 @@ export function createCodeField() {
     time: number,
     progress: number,
   ) {
-    const count = width <= 860 ? 3 : 6;
+    const mobile = width <= 860;
+    const count = mobile ? 2 : 6;
 
     if (count !== previousCount) {
       initialize(count);
     }
 
-    const fontSize = 11;
-    const lineHeight = fontSize * 2.1;
+    const fontSize = mobile ? 10 : 11;
+    const lineHeight = fontSize * (mobile ? 3 : 2.1);
 
     ctx.save();
     ctx.font = `${fontSize}px "Geist Mono", monospace`;
@@ -82,7 +83,7 @@ export function createCodeField() {
           Math.min(y / height, 1 - y / height) * 4,
         );
 
-        ctx.fillStyle = `rgba(242, 242, 242, ${0.22 * edge})`;
+        ctx.fillStyle = `rgba(242, 242, 242, ${(mobile ? 0.07 : 0.22) * edge})`;
 
         ctx.fillText(
           column.lines[i % column.lines.length],

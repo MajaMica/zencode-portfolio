@@ -36,3 +36,19 @@
 .scroll-chapter:last-child {
   height: 100vh;
 }
+@media (max-width: 860px) {
+  .portfolio {
+    overflow-x: clip;
+  }
+
+  .portfolio-stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .portfolio-scroll {
+    display: none;
+  }
+}
