@@ -251,6 +251,19 @@ export default function ContactTerminal() {
         </div>
       </div>
 
+      <div className="contact-quick-commands">
+        {contactCommands.map((item) => (
+          <button
+            type="button"
+            key={item.name}
+            onClick={() => execute(item.name)}
+            aria-label={item.description}
+          >
+            {item.name}
+          </button>
+        ))}
+      </div>
+
       <form
         className="terminal-form contact-terminal-form"
         onSubmit={handleSubmit}

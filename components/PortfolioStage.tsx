@@ -6,6 +6,7 @@ import Expertise from "@/features/chapters/Expertise";
 import Architecture from "@/features/chapters/Architecture";
 import Projects from "@/features/chapters/Projects";
 import References from "@/features/chapters/References";
+import MobileContact from "@/features/chapters/MobileContact";
 import Hud from "@/components/navigation/Hud";
 import ScrollController from "@/components/ScrollController";
 import { CHAPTERS } from "@/features/scroll/chapters";
@@ -37,6 +38,7 @@ export default function PortfolioStage() {
         <Architecture />
         <Projects />
         <References />
+        <MobileContact />
         <Terminal />
       </div>
 
