@@ -68,7 +68,9 @@
     min-height: 0;
     height: auto;
     margin: 0;
-    padding: 40px 24px;
+    --chapter-space-top: 28px;
+    --chapter-space-bottom: 24px;
+    padding: var(--chapter-space-top) 24px var(--chapter-space-bottom);
     box-sizing: border-box;
     opacity: 1;
     visibility: visible;
@@ -80,7 +82,7 @@
   }
 
   .portfolio-stage > .identity {
-    min-height: 100svh;
+    min-height: 90svh;
     padding-top: 88px;
   }
 

@@ -110,7 +110,7 @@
 
 @media (max-width: 860px) {
   .portfolio-stage > .experience {
-    padding: 48px 24px 40px;
+    padding: var(--chapter-space-top) 24px var(--chapter-space-bottom);
   }
 
   .experience h2 {
