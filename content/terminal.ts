@@ -7,10 +7,7 @@ export type TerminalContent = {
   sections: TerminalSection[];
 };
 
-export const terminalContent: Record<
-  string,
-  TerminalContent
-> = {
+export const terminalContent: Record<string, TerminalContent> = {
   identity: {
     sections: [
       {
@@ -27,9 +24,8 @@ export const terminalContent: Record<
           "production    7 years",
           "projects      20+",
           "focus         full-stack development",
-          "current       TypeScript, Node.js",
-          "database      PostgreSQL",
-          "foundation    PHP, WooCommerce",
+          "foundation    PHP, WordPress, WooCommerce",
+          "current       TypeScript, Node.js, React",
         ],
       },
       {
@@ -73,41 +69,40 @@ export const terminalContent: Record<
       },
     ],
   },
-    expertise: {
+
+  expertise: {
     sections: [
       {
-        command: "stack --backend",
+        command: "stack --infrastructure",
         lines: [
-          "Node.js",
-          "TypeScript",
-          "Express",
-          "REST APIs",
-          "Prisma",
+          "Linux / Ubuntu",
+          "Docker / DDEV",
+          "Railway",
+          "Git",
         ],
       },
       {
-        command: "stack --data",
+        command: "stack --integrations",
         lines: [
-          "PostgreSQL",
-          "MySQL",
-          "Supabase",
+          "REST APIs / Webhooks",
+          "JWT authentication",
+          "Stripe / PayPal",
+          "XML feeds / CRM",
+          "OpenAI API",
         ],
       },
       {
         command: "stack --tooling",
         lines: [
-          "Git",
-          "Tailwind CSS",
-          "Blade",
-          "Vite",
+          "Composer / WP-CLI",
+          "Vite / Tailwind CSS",
         ],
       },
       {
-        command: "learning --active",
+        command: "stack --data",
         lines: [
-          "NestJS",
-          "Terraform",
-          "CI/CD pipelines",
+          "MySQL / MariaDB",
+          "Supabase",
         ],
       },
     ],

@@ -2,10 +2,12 @@ import Background from "@/features/background/Background";
 import Terminal from "@/features/terminal/Terminal";
 import Hero from "@/features/chapters/Hero";
 import Experience from "@/features/chapters/Experience";
+import Expertise from "@/features/chapters/Expertise";
+import Architecture from "@/features/chapters/Architecture";
+import Projects from "@/features/chapters/Projects";
 import Hud from "@/components/navigation/Hud";
 import ScrollController from "@/components/ScrollController";
 import { CHAPTERS } from "@/features/scroll/chapters";
-import Expertise from "@/features/chapters/Expertise";
 
 import "@/styles/stage.css";
 import "@/styles/chapters.css";
@@ -14,6 +16,8 @@ import "@/styles/hud.css";
 import "@/styles/terminal.css";
 import "@/styles/experience.css";
 import "@/styles/expertise.css";
+import "@/styles/architecture.css";
+import "@/styles/projects.css";
 import "@/styles/background.css";
 
 export default function PortfolioStage() {
@@ -24,10 +28,12 @@ export default function PortfolioStage() {
       <Hud />
 
       <div className="portfolio-stage">
-         <Hero />
-  <Experience />
-  <Expertise />
-  <Terminal />
+        <Hero />
+        <Experience />
+        <Expertise />
+        <Architecture />
+        <Projects />
+        <Terminal />
       </div>
 
       <div className="portfolio-scroll" aria-hidden="true">

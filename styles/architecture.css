@@ -1,0 +1,442 @@
+.architecture {
+  left: 5.5vw;
+  right: 5.5vw;
+  top: 12vh;
+  bottom: 8vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 7vw;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.architecture h2 {
+  margin: 18px 0 24px;
+  font-family: var(--font-instrument-serif), serif;
+  font-size: clamp(44px, min(6vw, 9vh), 110px);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+
+.architecture h2 em {
+  display: block;
+  font-weight: 400;
+  color: #a5d7e8;
+}
+
+.architecture .lede {
+  max-width: 58ch;
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.7;
+}
+
+.architecture-principles {
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+}
+
+.architecture-principle {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid rgb(242 242 242 / 18%);
+}
+
+.architecture-principle > span {
+  padding-top: 5px;
+  font: 400 10px var(--font-geist-mono), monospace;
+  color: #3fb2da;
+}
+
+.architecture-principle h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-instrument-serif), serif;
+  font-size: clamp(21px, 1.7vw, 28px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.architecture-principle p {
+  margin: 0;
+  font-size: clamp(12px, .9vw, 15px);
+  line-height: 1.65;
+  color: rgb(242 242 242 / 82%);
+}
+
+.architecture-system {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 660px;
+  justify-self: center;
+}
+
+.architecture-system::before {
+  content: "";
+  position: absolute;
+  inset: -40px -50px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(5 8 12 / 96%) 0%,
+    rgb(5 8 12 / 88%) 45%,
+    rgb(5 8 12 / 60%) 68%,
+    transparent 85%
+  );
+}
+
+.architecture-system-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgb(242 242 242 / 18%);
+  font: 400 10px var(--font-geist-mono), monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #a5d7e8;
+}
+
+.architecture-diagram {
+  position: relative;
+  height: clamp(220px, 36vh, 420px);
+  margin: 20px 0;
+}
+
+.architecture-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.architecture-connections path {
+  fill: none;
+  stroke: #3fb2da;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: .65;
+}
+
+.architecture-node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 44%;
+  height: 22.22%;
+  padding: 10px;
+  border: 1px solid rgb(63 178 218 / 35%);
+  border-radius: 6px;
+  background: rgb(10 20 28 / 94%);
+  text-align: center;
+}
+
+.architecture-node strong {
+  font-family: var(--font-instrument-serif), serif;
+  font-size: clamp(17px, 1.5vw, 26px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.architecture-node span {
+  font: 400 clamp(9px, .7vw, 12px) var(--font-geist-mono), monospace;
+  color: #a5d7e8;
+}
+
+.architecture-node-mobile {
+  left: 3%;
+  top: 0;
+}
+
+.architecture-node-admin {
+  right: 3%;
+  top: 0;
+}
+
+.architecture-node-api {
+  left: 25%;
+  top: 38.89%;
+  width: 50%;
+  border-color: rgb(63 178 218 / 80%);
+  background: rgb(12 35 48 / 96%);
+  box-shadow: 0 0 30px rgb(0 123 167 / 12%);
+}
+
+.architecture-node-database {
+  left: 3%;
+  bottom: 0;
+}
+
+.architecture-node-auth {
+  right: 3%;
+  bottom: 0;
+}
+
+.architecture-system-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(242 242 242 / 18%);
+}
+
+.architecture-system-footer strong {
+  font-family: var(--font-instrument-serif), serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.architecture-system-footer span {
+  font: 400 10px var(--font-geist-mono), monospace;
+  color: rgb(242 242 242 / 65%);
+}
+
+@media (max-height: 800px) and (min-width: 861px) {
+  .architecture {
+    top: 8vh;
+  }
+
+  .architecture h2 {
+    margin: 12px 0 14px;
+  }
+
+  .architecture-principles {
+    margin-top: 14px;
+  }
+
+  .architecture-principle {
+    padding: 9px 0;
+  }
+
+  .architecture-principle p {
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 860px) {
+  .architecture {
+    left: 20px;
+    right: 20px;
+    top: 62px;
+    bottom: auto;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .architecture h2 {
+    margin: 12px 0 16px;
+    font-size: clamp(38px, 10vw, 72px);
+  }
+
+  .architecture .lede {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .architecture-principles {
+    margin-top: 12px;
+  }
+
+  .architecture-principle {
+    padding: 8px 0;
+    gap: 8px;
+  }
+
+  .architecture-principle h3 {
+    font-size: 20px;
+  }
+
+  .architecture-principle p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .architecture-diagram {
+    height: 180px;
+    margin: 12px 0;
+  }
+
+  .architecture-node {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .architecture-node strong {
+    font-size: 16px;
+  }
+
+  .architecture-node span {
+    font-size: 8px;
+  }
+
+  .architecture-system-footer strong {
+    font-size: 20px;
+  }
+}
+.architecture-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+  border-bottom: 1px solid rgb(242 242 242 / 12%);
+}
+
+.architecture-switch button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 8px;
+  border: 0;
+  background: transparent;
+  color: rgb(242 242 242 / 82%);
+  font: 400 11px var(--font-geist-mono), monospace;
+  cursor: pointer;
+  transition: color 200ms, background 200ms;
+}
+
+.architecture-switch button span {
+  color: #3fb2da;
+  font-size: 9px;
+}
+
+.architecture-switch button:hover,
+.architecture-switch button[aria-pressed="true"] {
+  color: #f2f2f2;
+  background: rgb(63 178 218 / 5%);
+}
+
+.architecture-switch button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #3fb2da;
+}
+
+.architecture-switch button:focus-visible,
+.architecture-links a:focus-visible {
+  outline: 1px solid #3fb2da;
+  outline-offset: 4px;
+}
+
+.architecture-connections .architecture-connection-base {
+  stroke: rgb(63 178 218 / 45%);
+  stroke-dasharray: none;
+  animation: none;
+}
+
+.architecture-connections .architecture-connection-flow {
+  stroke: #a5d7e8;
+  stroke-dasharray: 5 35;
+  stroke-width: 1.5;
+  opacity: .85;
+}
+
+.architecture:not([inert])
+  .architecture-connections
+  .architecture-connection-flow {
+  animation: architecture-signal 4s linear infinite;
+}
+
+.architecture-connection-label {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -100%);
+  padding: 2px 5px;
+  background: #0a1118;
+  color: #a5d7e8;
+  white-space: nowrap;
+  font: 400 9px var(--font-geist-mono), monospace;
+}
+
+.architecture-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 6px;
+}
+
+.architecture-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgb(63 178 218 / 35%);
+  color: #a5d7e8;
+  font: 400 12px var(--font-geist-mono), monospace;
+  text-decoration: none;
+  transition: color 200ms, border-color 200ms;
+}
+
+.architecture-links a:hover {
+  color: #f2f2f2;
+  border-color: #a5d7e8;
+}
+
+.architecture:not([inert]) .architecture-system-content {
+  animation: architecture-reveal 350ms ease both;
+}
+
+@keyframes architecture-signal {
+  from {
+    stroke-dashoffset: 80;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes architecture-reveal {
+  from {
+    opacity: .3;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .architecture-switch button {
+    font-size: 10px;
+    padding: 9px 5px;
+  }
+
+  .architecture-connection-label {
+    font-size: 7px;
+  }
+
+  .architecture-links {
+    gap: 8px 12px;
+  }
+
+  .architecture-system::before {
+    inset: -20px -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture:not([inert]) .architecture-system-content,
+  .architecture:not([inert])
+    .architecture-connections
+    .architecture-connection-flow {
+    animation: none;
+  }
+}

@@ -22,6 +22,7 @@ export default function Terminal() {
   return (
     <aside
       className="portfolio-terminal"
+      data-terminal-chapter={chapter.id}
       aria-label="Developer profile terminal"
     >
       <div
