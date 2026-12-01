@@ -190,6 +190,7 @@ export default function ContactTerminal() {
                 src="/images/zencode-logo.webp"
                 alt="ZenCode"
                 width={640}
+                sizes="(max-width: 860px) 108px, (max-width: 1100px) 88px, (max-width: 1600px) 8vw, 128px"
                 height={214}
                 className="contact-brand"
               />

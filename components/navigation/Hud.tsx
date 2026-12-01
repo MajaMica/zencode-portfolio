@@ -87,6 +87,7 @@ export default function Hud() {
           src="/images/zencode-logo.webp"
           alt="ZenCode"
           width={640}
+          sizes="(max-width: 1167px) 105px, (max-width: 1667px) 9vw, 150px"
           height={214}
           priority
           className="hud-logo"

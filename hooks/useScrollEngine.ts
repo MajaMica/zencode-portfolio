@@ -73,6 +73,8 @@ export function useScrollEngine() {
       typeof import("@/features/background/metal-controller").createMetalController
     > | null = null;
 
+    const hud = document.querySelector<HTMLElement>(".hud");
+    let lastHudProgress = "";
     let disposed = false;
 
     const readMetalViewport = () => ({
@@ -219,10 +221,14 @@ export function useScrollEngine() {
         );
       }
 
-      document.documentElement.style.setProperty(
-        "--scroll-progress",
-        String(state.current / (CHAPTER_COUNT - 1)),
-      );
+      if (mobile.matches && hud) {
+        const progress = String(state.current / (CHAPTER_COUNT - 1));
+
+        if (progress !== lastHudProgress) {
+          hud.style.setProperty("--scroll-progress", progress);
+          lastHudProgress = progress;
+        }
+      }
 
       frameId = requestAnimationFrame(frame);
     };
@@ -281,9 +287,7 @@ export function useScrollEngine() {
 
       motion.removeEventListener("change", readMotion);
 
-      document.documentElement.style.removeProperty(
-        "--scroll-progress",
-      );
+      hud?.style.removeProperty("--scroll-progress");
     };
   }, []);
 
