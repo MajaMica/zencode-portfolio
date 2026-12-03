@@ -1,0 +1,43 @@
+[1mdiff --git a/hooks/useScrollEngine.ts b/hooks/useScrollEngine.ts[m
+[1mindex 05d5e4e..311af56 100644[m
+[1m--- a/hooks/useScrollEngine.ts[m
+[1m+++ b/hooks/useScrollEngine.ts[m
+[36m@@ -73,6 +73,8 @@[m [mexport function useScrollEngine() {[m
+       typeof import("@/features/background/metal-controller").createMetalController[m
+     > | null = null;[m
+ [m
+[32m+[m[32m    const hud = document.querySelector<HTMLElement>(".hud");[m
+[32m+[m[32m    let lastHudProgress = "";[m
+     let disposed = false;[m
+ [m
+     const readMetalViewport = () => ({[m
+[36m@@ -219,10 +221,14 @@[m [mexport function useScrollEngine() {[m
+         );[m
+       }[m
+ [m
+[31m-      document.documentElement.style.setProperty([m
+[31m-        "--scroll-progress",[m
+[31m-        String(state.current / (CHAPTER_COUNT - 1)),[m
+[31m-      );[m
+[32m+[m[32m      if (mobile.matches && hud) {[m
+[32m+[m[32m        const progress = String(state.current / (CHAPTER_COUNT - 1));[m
+[32m+[m
+[32m+[m[32m        if (progress !== lastHudProgress) {[m
+[32m+[m[32m          hud.style.setProperty("--scroll-progress", progress);[m
+[32m+[m[32m          lastHudProgress = progress;[m
+[32m+[m[32m        }[m
+[32m+[m[32m      }[m
+ [m
+       frameId = requestAnimationFrame(frame);[m
+     };[m
+[36m@@ -281,9 +287,7 @@[m [mexport function useScrollEngine() {[m
+ [m
+       motion.removeEventListener("change", readMotion);[m
+ [m
+[31m-      document.documentElement.style.removeProperty([m
+[31m-        "--scroll-progress",[m
+[31m-      );[m
+[32m+[m[32m      hud?.style.removeProperty("--scroll-progress");[m
+     };[m
+   }, []);[m
+ [m

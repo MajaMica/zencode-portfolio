@@ -234,6 +234,206 @@ function AssistantDiagram() {
   );
 }
 
+function ZenCacheDiagram() {
+  const nodes = [
+    ["Request", "Eligibility"],
+    ["Breaker", "Cache enabled?"],
+    ["Lookup", "Current generation"],
+    ["Cached response", "Skips WordPress"],
+    ["Entry lock", "64 slots"],
+    ["WordPress", "Render page"],
+    ["Validate", "200 HTML"],
+    ["Verify", "Same generation?"],
+    ["Store", "Atomic write"],
+  ];
+
+  const layouts = [
+    {
+      id: "desktop",
+      viewBox: "0 0 680 280",
+      positions: [
+        [10, 30, 116],
+        [145, 30, 116],
+        [280, 30, 116],
+        [485, 30, 185],
+        [10, 165, 116],
+        [145, 165, 116],
+        [280, 165, 116],
+        [415, 165, 116],
+        [550, 165, 120],
+      ],
+      paths: [
+        "M126 60 H145",
+        "M261 60 H280",
+        "M396 60 H485",
+        "M338 90 V130 H68 V165",
+        "M126 195 H145",
+        "M261 195 H280",
+        "M396 195 H415",
+        "M531 195 H550",
+      ],
+      labels: [
+        { x: 440, y: 49, text: "HIT" },
+        { x: 203, y: 119, text: "MISS" },
+      ],
+      notes: [
+        "Ineligible requests or an open breaker bypass the cache.",
+        "Failed validation or generation checks: served, not stored.",
+      ],
+      noteX: 340,
+      noteY: 250,
+    },
+    {
+      id: "mobile",
+      viewBox: "0 0 340 450",
+      positions: [
+        [8, 8, 148],
+        [184, 8, 148],
+        [184, 84, 148],
+        [8, 84, 148],
+        [184, 160, 148],
+        [8, 160, 148],
+        [8, 236, 148],
+        [184, 236, 148],
+        [184, 312, 148],
+      ],
+      paths: [
+        "M156 34 H184",
+        "M258 60 V84",
+        "M184 110 H156",
+        "M258 136 V160",
+        "M184 186 H156",
+        "M82 212 V236",
+        "M156 262 H184",
+        "M258 288 V312",
+      ],
+      labels: [
+        { x: 170, y: 100, text: "HIT" },
+        { x: 288, y: 151, text: "MISS" },
+      ],
+      notes: [
+        "Ineligible requests or an open breaker",
+        "bypass the cache.",
+        "Failed validation or generation checks:",
+        "served, not stored.",
+      ],
+      noteX: 170,
+      noteY: 387,
+    },
+  ];
+
+  return (
+    <div className="zencache-diagrams">
+      {layouts.map((layout) => (
+        <svg
+          key={layout.id}
+          className={`projects-diagram zencache-diagram-${layout.id}`}
+          viewBox={layout.viewBox}
+          role="img"
+          aria-labelledby={`zencache-title-${layout.id} zencache-desc-${layout.id}`}
+        >
+          <title id={`zencache-title-${layout.id}`}>
+            ZenCache request lifecycle
+          </title>
+
+          <desc id={`zencache-desc-${layout.id}`}>
+            Eligible requests pass through the circuit breaker and cache
+            lookup. Cache hits skip WordPress. Cache misses acquire an entry
+            lock before rendering, response validation, generation
+            verification and atomic storage. Ineligible requests or an open
+            circuit breaker bypass the cache. Responses that fail validation
+            or generation verification are served but not stored.
+          </desc>
+
+          <defs>
+            <marker
+              id={`zencache-arrow-${layout.id}`}
+              markerWidth="6"
+              markerHeight="6"
+              refX="5"
+              refY="3"
+              orient="auto"
+            >
+              <path d="M0 0 L6 3 L0 6 Z" fill="#3fb2da" />
+            </marker>
+          </defs>
+
+          <g
+            className="projects-diagram-connections"
+            markerEnd={`url(#zencache-arrow-${layout.id})`}
+          >
+            {layout.paths.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
+
+          <g className="projects-diagram-labels">
+            {layout.labels.map((label) => (
+              <text
+                key={label.text}
+                x={label.x}
+                y={label.y}
+                textAnchor="middle"
+              >
+                {label.text}
+              </text>
+            ))}
+          </g>
+
+          {nodes.map(([name, subtitle], index) => {
+            const [x, y, width] = layout.positions[index];
+
+            return (
+              <g
+                key={name}
+                className={`projects-diagram-node${index === 3 ? " is-primary" : ""}`}
+              >
+                <rect
+                  x={x}
+                  y={y}
+                  width={width}
+                  height={layout.id === "mobile" ? 52 : 60}
+                  rx="5"
+                />
+
+                <text
+                  x={x + width / 2}
+                  y={y + (layout.id === "mobile" ? 21 : 25)}
+                  textAnchor="middle"
+                >
+                  {name}
+                </text>
+
+                <text
+                  x={x + width / 2}
+                  y={y + (layout.id === "mobile" ? 38 : 43)}
+                  textAnchor="middle"
+                  className="projects-diagram-subtitle"
+                >
+                  {subtitle}
+                </text>
+              </g>
+            );
+          })}
+
+          <g className="zencache-diagram-notes">
+            {layout.notes.map((note, index) => (
+              <text
+                key={note}
+                x={layout.noteX}
+                y={layout.noteY + index * 16}
+                textAnchor="middle"
+              >
+                {note}
+              </text>
+            ))}
+          </g>
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(0);
   const [activeMedia, setActiveMedia] = useState(0);
@@ -245,6 +445,7 @@ export default function Projects() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const displayRef = useRef<HTMLDivElement>(null);
   const mobileIdentityRef = useRef<HTMLDivElement>(null);
+  const mobileIndexRef = useRef<HTMLDivElement>(null);
 
   const project = projects[activeProject];
   const media = project.media[activeMedia];
@@ -268,6 +469,33 @@ export default function Projects() {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 860px)").matches) return;
+
+    const navigation = mobileIndexRef.current;
+    const selected = navigation?.querySelector<HTMLButtonElement>(
+      'button[aria-pressed="true"]'
+    );
+
+    if (!navigation || !selected) return;
+
+    const bounds = navigation.getBoundingClientRect();
+    const item = selected.getBoundingClientRect();
+
+    const left =
+      navigation.scrollLeft +
+      item.left -
+      bounds.left -
+      (navigation.clientWidth - item.width) / 2;
+
+    navigation.scrollTo({
+      left,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }, [activeProject]);
 
   function selectProject(index: number) {
     if (index === activeProject) return;
@@ -422,6 +650,7 @@ export default function Projects() {
 
       <div
             className="projects-mobile-index"
+            ref={mobileIndexRef}
             role="group"
             aria-label="Select project"
           >
@@ -447,7 +676,7 @@ export default function Projects() {
       </div>
 
       <div
-        className="projects-display"
+        className={`projects-display${project.id === "zencache" ? " is-zencache" : ""}`}
         ref={displayRef}
       >
         <div className="projects-display-header">
@@ -471,7 +700,7 @@ export default function Projects() {
               {project.id === "loyalty-system" ? (
                 <LoyaltyDiagram />
               ) : (
-                <AssistantDiagram />
+                project.id === "zencache" ? <ZenCacheDiagram /> : <AssistantDiagram />
               )}
             </div>
           ) : isGrid ? (
@@ -492,7 +721,7 @@ export default function Projects() {
                     sizes={
                       project.layout === "phones"
                         ? "(max-width: 860px) 45vw, 14vw"
-                        : "(max-width: 860px) 45vw, 18vw"
+                        : "(max-width: 860px) 80vw, 18vw"
                     }
                     className="projects-image"
                   />
@@ -658,11 +887,25 @@ export default function Projects() {
           <div className="projects-detail-content">
             {activeDetail === "results" ? (
               <Metrics project={project} />
+            ) : activeDetail === "engineering" &&
+              Array.isArray(project.engineering) ? (
+              <div className="projects-engineering">
+                {project.engineering.map((section) => (
+                  <section key={section.title}>
+                    <h4>{section.title}</h4>
+                    <p className="projects-description">
+                      {section.text}
+                    </p>
+                  </section>
+                ))}
+              </div>
             ) : (
               <p className="projects-description">
                 {activeDetail === "overview"
                   ? project.description
-                  : project.engineering}
+                  : typeof project.engineering === "string"
+                    ? project.engineering
+                    : null}
               </p>
             )}
           </div>

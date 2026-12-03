@@ -26,7 +26,7 @@ export type Project = {
   status: ProjectStatus;
   headline: string;
   description: string;
-  engineering: string;
+  engineering: string | { title: string; text: string }[];
   technologies: string[];
   layout: "gallery" | "phones" | "mosaic" | "flow" | "video";
   media: ProjectMedia[];
@@ -134,7 +134,80 @@ export const projects: Project[] = [
         label: "Live website",
         url: "https://nemanjachef.com",
       },
+      {
+        label: "Source code",
+        url: "https://github.com/MajaMica/nutrition-site",
+      },
       audit("https://nemanjachef.com"),
+    ],
+  },
+  {
+    id: "zencache",
+    category: "Performance Engineering",
+    name: "ZenCache",
+    status: "Source available",
+    headline: "A full-page cache for WordPress. Plain PHP, no external dependencies.",
+    description:
+      "I developed ZenCache after deploying nemanjachef.com, where uncached TTFB averaged around 1.2 seconds in an initial benchmark. I wanted a caching layer I could understand, maintain and extend myself. ZenCache is a filesystem-based full-page cache that runs as a WordPress advanced-cache drop-in, serving cached HTML before the full WordPress bootstrap. It supports cookie-based cache variants, generation-based invalidation and protection against storing responses rendered under an outdated generation. The original implementation is running in production. The standalone version is an open-source project in early development.",
+    engineering: [
+      {
+        title: "Request path",
+        text: "Storage is validated before caching begins. Requests are checked against configured host, path, method, HTTPS and cookie policies. A persistent circuit breaker can suspend cache operation. Only eligible requests enter the cache lifecycle.",
+      },
+      {
+        title: "Cache identity",
+        text: "Cache identities include the engine version, active generation, scheme, host, request path and hashed cookie identity. Configured cookie variants, such as language, produce distinct cache entries.",
+      },
+      {
+        title: "Locking and storage",
+        text: "On a cache miss, the engine attempts to acquire one of 64 striped lock slots. This bounds the number of lock files at the cost of possible contention between unrelated entries. If the lock cannot be acquired, the request may continue through WordPress without caching. After rendering, the response is validated and the generation is checked again. Responses that fail either check are served but not stored. Cache records are written to temporary files and persisted through atomic replacement.",
+      },
+      {
+        title: "Invalidation",
+        text: "When content changes, the coordinator suspends cache operation, advances the generation and resumes caching after successful completion. Failed invalidation triggers recovery procedures, including generation revocation where possible. Invalidation is not transactionally consistent with the WordPress database, so requests already in progress may complete using earlier application state.",
+      },
+      {
+        title: "Scope",
+        text: "Server-Timing diagnostics, a CLI cleanup utility, native PHP tests and GitHub Actions support development and validation. The engine targets single-server deployments using local filesystem storage. Distributed cache coordination is outside its current scope.",
+      },
+    ],
+    layout: "flow",
+    media: [],
+    technologies: [
+      "PHP 8.3 / 8.4",
+      "HTTP",
+      "Filesystem",
+      "Concurrency",
+      "WordPress",
+      "Bash",
+      "CLI",
+      "GitHub Actions",
+    ],
+    metrics: [
+      { value: "−68%", label: "Original production TTFB" },
+      { value: "−52.7%", label: "Original total request time" },
+      { value: "33.09 ms", label: "Original local HIT TTFB" },
+      { value: "0.932 ms", label: "Original internal execution" },
+      { value: "456", label: "Standalone passing assertions" },
+      { value: "12", label: "Standalone unit test suites" },
+      { value: "7/7", label: "Standalone HTTP scenarios" },
+      { value: "5/5", label: "Standalone inter-process checks" },
+    ],
+    evidence:
+      "The original implementation was deployed on December 2, 2026. Mean production TTFB decreased from 1,211 ms across five uncached requests to 388 ms across four cache hits. Measurements used cURL over HTTPS with the same language cookie and include network latency. Five local DDEV cache hits recorded a mean TTFB of 33.09 ms and mean internal execution of 0.932 ms. Standalone v0.1.0 has not been deployed to production. Automated validation passes on PHP 8.3 and 8.4. These limited benchmarks do not establish sustained throughput or scalability. Full WordPress integration validation and independent security auditing remain outstanding.",
+    links: [
+      {
+        label: "Source code",
+        url: "https://github.com/MajaMica/ZenCache",
+      },
+      {
+        label: "Live implementation",
+        url: "https://nemanjachef.com/",
+      },
+      {
+        label: "Application source",
+        url: "https://github.com/MajaMica/nutrition-site",
+      },
     ],
   },
   {
@@ -241,10 +314,7 @@ export const projects: Project[] = [
     ],
     evidence:
       "Historical results: 3,000+ products migrated without downtime for a furniture retailer; approximately 40% faster page loading during the same client engagement. The image count is a separate historical catalog metric.",
-    links: [
-      { label: "HuluVulu", url: "https://huluvulu.rs" },
-      audit("https://huluvulu.rs"),
-    ],
+    links: [],
   },
   {
     id: "bagdala-travel",
