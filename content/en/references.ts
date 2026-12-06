@@ -1,0 +1,97 @@
+import type { ReferencesContent } from "@/content/types";
+
+const references = [
+  {
+    name: "Chef Nemanja",
+    person: "Nemanja Ljubisavljević",
+    position: "Founder & Owner",
+    role: "Full-Stack Software Engineering",
+    period: "2026 — Present",
+    document: "nemanja.pdf",
+    quote: "She took responsibility for the database architecture, backend, admin panel, and mobile application.",
+  },
+  {
+    name: "NETM.rs",
+    person: "Nenad Jeremić",
+    position: "Director",
+    role: "Backend & Production Systems",
+    period: "2026 — Present",
+    document: "netm.pdf",
+    quote: "One of Marija’s strongest qualities is her ability to quickly understand and take over existing codebases, including projects she did not originally develop.",
+  },
+  {
+    name: "Sigurna Kupovina Online",
+    person: "Aleksandar Ridjošić",
+    position: "Owner",
+    role: "Approx. 10 Online Stores & Long-Term Maintenance",
+    period: "2019 — 2025",
+    document: "sigurna-kupovina.pdf",
+    quote: "She served as our lead technical developer for approximately 10 WooCommerce-based online stores, which were a critical part of our online sales operations.",
+  },
+  {
+    name: "Spinola Alt",
+    person: "Nenad Stojanović",
+    position: "Owner / Managing Director",
+    role: "E-Commerce Engineering & Ongoing Development",
+    period: "2021 — Present",
+    document: "spinola-alt.pdf",
+    quote: "Her work has had a direct and measurable impact on the performance, stability, and usability of our e-commerce platforms.",
+  },
+  {
+    name: "3D Art Reklame",
+    person: "Miloš Jovanović",
+    position: "Owner / Managing Director",
+    role: "AI Integration & Custom Sage Development",
+    period: "2022 — Present",
+    document: "3d-art-reklame.pdf",
+    quote: "…is capable of taking responsibility for implementation from development through deployment and ongoing maintenance.",
+  },
+];
+
+const companyLogos = [
+  { number: 1, name: "Chef Nemanja" },
+  { number: 6, name: "Sigurna Kupovina Online" },
+  { number: 15, name: "Online Nameštaj" },
+  { number: 13, name: "Bagdala Travel" },
+  { number: 7, name: "Personal Trainer Nemanja" },
+  { number: 11, name: "Podonova" },
+  { number: 4, name: "Shipping Containers Europe", dark: true },
+  { number: 5, name: "Alu Profils" },
+  { number: 3, name: "Sve na dlanu" },
+  { number: 8, name: "Super Shop" },
+  { number: 9, name: "HitCijena" },
+  { number: 14, name: "Online Retail Project" },
+  { number: 2, name: "Les Gâteaux de Marie" },
+  { number: 10, name: "Cosmetics Project" },
+  { number: 12, name: "Fachfußpflege Praxis" },
+  { number: 16, name: "Igračke za decu" },
+].map((logo) => ({
+  ...logo,
+  src: `/images/projects/companylogo/company-${String(logo.number).padStart(2, "0")}.webp`,
+}));
+
+export const referencesContent: ReferencesContent = {
+  ui: {
+    "eyebrow": "References",
+    "heading": "Five signed references.",
+    "accent": "Four still active.",
+    "intro": "For me, delivering a project is rarely the end of a professional relationship.",
+    "description": "Several clients have continued working with me for years, from initial development to production maintenance and entirely new projects. One collaboration alone involved approximately ten online stores over six years.",
+    "quotationLabel": "In their own words",
+    "signedReference": "Signed reference",
+    "originalRecommendation": "Original signed recommendation",
+    "previous": "Previous",
+    "next": "Next",
+    "documentsLabel": "Original documents",
+    "documentsHeading": "Signed by the people I worked for.",
+    "documentsDescription": "Select a company to read an excerpt, or open the original signed recommendation.",
+    "signedPdf": "Signed PDF",
+    "pdfNote": "Original signed recommendations · PDF opens in a new tab",
+    "companiesLabel": "Selected client collaborations",
+    "period": "2019 — Present",
+    "openPdfBefore": "Open",
+    "openPdfAfter": "signed reference PDF in a new tab"
+  },
+  references,
+  companyLogos,
+};

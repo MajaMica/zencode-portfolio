@@ -7,10 +7,16 @@ import {
   getActiveChapter,
   getServerChapter,
 } from "@/features/scroll/chapter-store";
-import { terminalContent } from "@/content/terminal";
+import type { TerminalDictionary, ContactDictionary } from "@/content/types";
 import ContactTerminal from "@/features/terminal/ContactTerminal";
 
-export default function Terminal() {
+export default function Terminal({
+  dictionary,
+  contact,
+}: {
+  dictionary: TerminalDictionary;
+  contact: ContactDictionary;
+}) {
   const activeChapter = useSyncExternalStore(
     subscribeChapter,
     getActiveChapter,
@@ -18,14 +24,14 @@ export default function Terminal() {
   );
 
   const chapter = CHAPTERS[activeChapter] ?? CHAPTERS[0];
-  const content = terminalContent[chapter.id];
+  const content = dictionary.content[chapter.id];
   const isContact = chapter.id === "contact";
 
   return (
     <aside
       className="portfolio-terminal"
       data-terminal-chapter={chapter.id}
-      aria-label="Developer profile terminal"
+      aria-label={dictionary.ariaLabel}
     >
       <div
         className="terminal-sheen"
@@ -42,12 +48,12 @@ export default function Terminal() {
         </span>
 
         <span className="terminal-state">
-          {isContact ? "interactive" : "live"}
+          {isContact ? dictionary.interactive : dictionary.live}
         </span>
       </div>
 
       {isContact ? (
-        <ContactTerminal />
+        <ContactTerminal content={contact} terminal={dictionary} />
       ) : (
         <>
           <div
@@ -80,8 +86,8 @@ export default function Terminal() {
 
             <input
               type="text"
-              aria-label="Terminal command"
-              placeholder="type help"
+              aria-label={dictionary.commandLabel}
+              placeholder={dictionary.placeholder}
               autoComplete="off"
               spellCheck={false}
               disabled

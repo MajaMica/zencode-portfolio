@@ -181,13 +181,17 @@
 
 .hud-status {
   display: flex;
+  grid-column: 4;
+  justify-self: end;
   flex-direction: column;
   gap: 4px;
   text-align: right;
 }
 
 .hud-chapter {
-  color: var(--foreground);
+  color: #a5d7e8;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 @keyframes hud-index-reveal {
@@ -233,6 +237,7 @@
 
   .hud .hud-mark,
   .hud-navigation-links .hud-shortcut,
+  .hud-status,
   .hud-location,
   .hud-chapter {
     display: none;
@@ -325,3 +330,129 @@
     transition: none;
   }
 }
+
+.hud-language {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hud-language a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 30px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: rgb(242 242 242 / 65%);
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease,
+    background 180ms ease;
+}
+
+.hud-language a:hover {
+  color: #e2e8ed;
+}
+
+.hud-language a[aria-current="page"] {
+  color: #a5d7e8;
+  border-color: rgb(165 215 232 / 35%);
+  background: rgb(165 215 232 / 7%);
+}
+
+.hud-language a:focus-visible {
+  outline: 1px solid #a5d7e8;
+  outline-offset: 4px;
+}
+
+.hud-language > span {
+  color: rgb(242 242 242 / 30%);
+}
+
+@media (min-width: 861px) {
+  .hud {
+    grid-template-columns: 1fr auto auto 1fr;
+    align-items: center;
+    column-gap: 28px;
+  }
+
+  .hud-mark {
+    grid-column: 1;
+  }
+
+  .hud-navigation {
+    grid-column: 2;
+  }
+
+  .hud-language {
+    grid-column: 3;
+    padding-left: 22px;
+    border-left: 1px solid rgb(184 196 207 / 22%);
+  }
+
+  .hud-navigation-links button {
+    padding-bottom: 0;
+  }
+
+  .hud-navigation-links button::after {
+    bottom: -7px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hud-language {
+    justify-self: end;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .hud-language a {
+    min-width: 28px;
+    min-height: 32px;
+    padding: 3px 4px;
+  }
+
+  .hud-mobile-chapter {
+    min-width: 0;
+  }
+
+  .hud-mobile-chapter span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 360px) {
+  .hud-language {
+    gap: 3px;
+    font-size: 10px;
+  }
+
+  .hud-language a {
+    min-width: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-language a {
+    transition: none;
+  }
+}
+@media (min-width: 861px) {
+  .hud-location {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgb(242 242 242 / 92%);
+    text-shadow: 0 1px 6px rgb(0 0 0 / 85%);
+  }
+}
+

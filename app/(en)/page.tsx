@@ -1,5 +1,5 @@
 import PortfolioStage from "@/components/PortfolioStage";
 
 export default function Home() {
-  return <PortfolioStage />;
+  return <PortfolioStage locale="en" />;
 }

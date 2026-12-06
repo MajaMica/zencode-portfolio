@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { projects } from "@/content/projects";
-import type { Project } from "@/content/projects";
+import type { Project, ProjectsUI, ProjectDiagrams } from "@/content/types";
 
 type Detail = "overview" | "engineering" | "results";
 
@@ -20,13 +19,13 @@ function Metrics({ project }: { project: Project }) {
   );
 }
 
-function LoyaltyDiagram() {
+function LoyaltyDiagram({ content }: { content: ProjectDiagrams }) {
   return (
     <svg
       className="projects-diagram"
       viewBox="0 0 680 260"
       role="img"
-      aria-label="WooCommerce sends order events to the loyalty service, which records transactions in PostgreSQL and synchronizes coupons with WooCommerce."
+      aria-label={content.loyaltyAria}
     >
       <defs>
         <marker
@@ -68,7 +67,7 @@ function LoyaltyDiagram() {
         </text>
 
         <text x="222" y="200" textAnchor="middle">
-          REST API / Coupon synchronization
+          {content.couponSync}
         </text>
       </g>
 
@@ -83,14 +82,14 @@ function LoyaltyDiagram() {
           y="113"
           textAnchor="middle"
         >
-          Commerce events
+          {content.commerceEvents}
         </text>
       </g>
 
       <g className="projects-diagram-node is-primary">
         <rect x="255" y="62" width="170" height="76" rx="6" />
         <text x="340" y="92" textAnchor="middle">
-          Loyalty Service
+          {content.loyaltyService}
         </text>
         <text
           className="projects-diagram-subtitle"
@@ -113,20 +112,20 @@ function LoyaltyDiagram() {
           y="113"
           textAnchor="middle"
         >
-          Transaction history
+          {content.transactionHistory}
         </text>
       </g>
     </svg>
   );
 }
 
-function AssistantDiagram() {
+function AssistantDiagram({ content }: { content: ProjectDiagrams }) {
   return (
     <svg
       className="projects-diagram"
       viewBox="0 0 680 260"
       role="img"
-      aria-label="A user request searches the local knowledge base and returns a local answer or uses the OpenAI API as a fallback."
+      aria-label={content.assistantAria}
     >
       <defs>
         <marker
@@ -160,13 +159,13 @@ function AssistantDiagram() {
 
       <g className="projects-diagram-labels">
         <text x="207" y="119" textAnchor="middle">
-          Query
+          {content.query}
         </text>
         <text x="575" y="20" textAnchor="middle">
-          Match found
+          {content.match}
         </text>
         <text x="575" y="150" textAnchor="middle">
-          Fallback
+          {content.fallback}
         </text>
       </g>
 
@@ -175,29 +174,29 @@ function AssistantDiagram() {
           x: 20,
           y: 95,
           w: 150,
-          title: "User request",
-          detail: "Chat interface",
+          title: content.userRequest,
+          detail: content.chatInterface,
         },
         {
           x: 245,
           y: 95,
           w: 190,
-          title: "Knowledge base",
-          detail: "Local retrieval",
+          title: content.knowledgeBase,
+          detail: content.localRetrieval,
         },
         {
           x: 490,
           y: 30,
           w: 170,
-          title: "Local response",
-          detail: "Existing information",
+          title: content.localResponse,
+          detail: content.existingInformation,
         },
         {
           x: 490,
           y: 160,
           w: 170,
           title: "OpenAI API",
-          detail: "Generated response",
+          detail: content.generatedResponse,
         },
       ].map((node) => (
         <g
@@ -234,17 +233,17 @@ function AssistantDiagram() {
   );
 }
 
-function ZenCacheDiagram() {
+function ZenCacheDiagram({ content }: { content: ProjectDiagrams }) {
   const nodes = [
-    ["Request", "Eligibility"],
-    ["Breaker", "Cache enabled?"],
-    ["Lookup", "Current generation"],
-    ["Cached response", "Skips WordPress"],
-    ["Entry lock", "64 slots"],
-    ["WordPress", "Render page"],
-    ["Validate", "200 HTML"],
-    ["Verify", "Same generation?"],
-    ["Store", "Atomic write"],
+    [content.request, content.eligibility],
+    [content.breaker, content.cacheEnabled],
+    [content.lookup, content.generation],
+    [content.cachedResponse, content.skipsWordPress],
+    [content.entryLock, content.slots],
+    ["WordPress", content.renderPage],
+    [content.validate, "200 HTML"],
+    [content.verify, content.sameGeneration],
+    [content.store, content.atomicWrite],
   ];
 
   const layouts = [
@@ -277,8 +276,8 @@ function ZenCacheDiagram() {
         { x: 203, y: 119, text: "MISS" },
       ],
       notes: [
-        "Ineligible requests or an open breaker bypass the cache.",
-        "Failed validation or generation checks: served, not stored.",
+        content.desktopNote1,
+        content.desktopNote2,
       ],
       noteX: 340,
       noteY: 250,
@@ -312,10 +311,10 @@ function ZenCacheDiagram() {
         { x: 288, y: 151, text: "MISS" },
       ],
       notes: [
-        "Ineligible requests or an open breaker",
-        "bypass the cache.",
-        "Failed validation or generation checks:",
-        "served, not stored.",
+        content.mobileNote1,
+        content.mobileNote2,
+        content.mobileNote3,
+        content.mobileNote4,
       ],
       noteX: 170,
       noteY: 387,
@@ -333,16 +332,11 @@ function ZenCacheDiagram() {
           aria-labelledby={`zencache-title-${layout.id} zencache-desc-${layout.id}`}
         >
           <title id={`zencache-title-${layout.id}`}>
-            ZenCache request lifecycle
+            {content.cacheTitle}
           </title>
 
           <desc id={`zencache-desc-${layout.id}`}>
-            Eligible requests pass through the circuit breaker and cache
-            lookup. Cache hits skip WordPress. Cache misses acquire an entry
-            lock before rendering, response validation, generation
-            verification and atomic storage. Ineligible requests or an open
-            circuit breaker bypass the cache. Responses that fail validation
-            or generation verification are served but not stored.
+            {content.cacheDescription}
           </desc>
 
           <defs>
@@ -434,7 +428,15 @@ function ZenCacheDiagram() {
   );
 }
 
-export default function Projects() {
+export default function Projects({
+  projects,
+  ui,
+  diagrams,
+}: {
+  projects: Project[];
+  ui: ProjectsUI;
+  diagrams: ProjectDiagrams;
+}) {
   const [activeProject, setActiveProject] = useState(0);
   const [activeMedia, setActiveMedia] = useState(0);
   const [activeDetail, setActiveDetail] =
@@ -555,25 +557,23 @@ export default function Projects() {
     >
       <div className="projects-navigation">
         <div className="eyebrow">
-          <b>05</b> Selected projects
+          <b>05</b> {ui.eyebrow}
         </div>
 
         <h2 id="projects-heading">
-          Different challenges.
-          <em>Different solutions.</em>
+          {ui.heading}
+          <em>{ui.accent}</em>
         </h2>
 
         <p className="lede">
-          Production systems, independent services and
-          ongoing development. Each presented with its
-          actual status.
+          {ui.introduction}
         </p>
 
         <div className="projects-mobile-navigation">
           <div className="projects-mobile-controls">
             <button
               type="button"
-              aria-label="Previous project"
+              aria-label={ui.previousProject}
               onClick={() =>
                 selectProject(
                   (activeProject - 1 + projects.length) % projects.length
@@ -591,7 +591,7 @@ export default function Projects() {
 
             <button
               type="button"
-              aria-label="Next project"
+              aria-label={ui.nextProject}
               onClick={() =>
                 selectProject(
                   (activeProject + 1) % projects.length
@@ -608,7 +608,7 @@ export default function Projects() {
         <div
           className="projects-list"
           role="group"
-          aria-label="Select project"
+          aria-label={ui.selectProject}
         >
           {projects.map((item, index) => (
             <button
@@ -652,7 +652,7 @@ export default function Projects() {
             className="projects-mobile-index"
             ref={mobileIndexRef}
             role="group"
-            aria-label="Select project"
+            aria-label={ui.selectProject}
           >
             {projects.map((item, index) => (
               <button
@@ -698,9 +698,9 @@ export default function Projects() {
           {project.layout === "flow" ? (
             <div className="projects-media projects-flow-media">
               {project.id === "loyalty-system" ? (
-                <LoyaltyDiagram />
+                <LoyaltyDiagram content={diagrams} />
               ) : (
-                project.id === "zencache" ? <ZenCacheDiagram /> : <AssistantDiagram />
+                project.id === "zencache" ? <ZenCacheDiagram content={diagrams} /> : <AssistantDiagram content={diagrams} />
               )}
             </div>
           ) : isGrid ? (
@@ -711,7 +711,7 @@ export default function Projects() {
                 <button
                   type="button"
                   key={item.src}
-                  aria-label={`Expand ${item.label}`}
+                  aria-label={`${ui.expand}: ${item.label}`}
                   onClick={() => openImage(index)}
                 >
                   <Image
@@ -748,7 +748,7 @@ export default function Projects() {
                   type="button"
                   className="projects-image-button"
                   onClick={() => openImage(activeMedia)}
-                  aria-label={`Expand ${media.label}`}
+                  aria-label={`${ui.expand}: ${media.label}`}
                 >
                   <Image
                     key={media.src}
@@ -760,7 +760,7 @@ export default function Projects() {
                   />
 
                   <span className="projects-expand">
-                    Expand
+                    {ui.expand}
                   </span>
                 </button>
               )}
@@ -770,9 +770,9 @@ export default function Projects() {
           {isGrid && (
             <div className="projects-media-caption">
               <span>
-                {project.media.length} original screenshots
+                {project.media.length} {ui.screenshots}
               </span>
-              <span>Click to expand</span>
+              <span>{ui.clickToExpand}</span>
             </div>
           )}
 
@@ -786,9 +786,9 @@ export default function Projects() {
                     <button
                       type="button"
                       onClick={() => changeMedia(-1)}
-                      aria-label="Previous media"
+                      aria-label={ui.previousMedia}
                     >
-                      Prev
+                      {ui.prev}
                     </button>
 
                     <span>
@@ -798,9 +798,9 @@ export default function Projects() {
                     <button
                       type="button"
                       onClick={() => changeMedia(1)}
-                      aria-label="Next media"
+                      aria-label={ui.nextMedia}
                     >
-                      Next
+                      {ui.next}
                     </button>
                   </div>
                 )}
@@ -834,7 +834,7 @@ export default function Projects() {
 
                       {item.type === "video" && (
                         <span className="projects-video-label">
-                          Video
+                          {ui.video}
                         </span>
                       )}
                     </button>
@@ -855,14 +855,14 @@ export default function Projects() {
           <div
             className="projects-detail-tabs"
             role="group"
-            aria-label="Project information"
+            aria-label={ui.information}
           >
             <button
               type="button"
               aria-pressed={activeDetail === "overview"}
               onClick={() => setActiveDetail("overview")}
             >
-              Overview
+              {ui.overview}
             </button>
 
             <button
@@ -870,7 +870,7 @@ export default function Projects() {
               aria-pressed={activeDetail === "engineering"}
               onClick={() => setActiveDetail("engineering")}
             >
-              Engineering
+              {ui.engineering}
             </button>
 
             {project.metrics && (
@@ -879,7 +879,7 @@ export default function Projects() {
                 aria-pressed={activeDetail === "results"}
                 onClick={() => setActiveDetail("results")}
               >
-                Results
+                {ui.results}
               </button>
             )}
           </div>
@@ -942,7 +942,7 @@ export default function Projects() {
       <dialog
         ref={dialogRef}
         className="projects-lightbox"
-        aria-label="Project image preview"
+        aria-label={ui.imagePreview}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             dialogRef.current?.close();
@@ -968,7 +968,7 @@ export default function Projects() {
                 autoFocus
                 onClick={() => dialogRef.current?.close()}
               >
-                Close
+                {ui.close}
               </button>
             </div>
 
@@ -988,7 +988,7 @@ export default function Projects() {
                 disabled={project.media.length < 2}
                 onClick={() => changeMedia(-1)}
               >
-                Previous
+                {ui.previous}
               </button>
 
               <span>
@@ -1000,7 +1000,7 @@ export default function Projects() {
                 disabled={project.media.length < 2}
                 onClick={() => changeMedia(1)}
               >
-                Next
+                {ui.next}
               </button>
             </div>
           </div>

@@ -56,9 +56,9 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  color: rgb(242 242 242 / 72%);
+  color: rgb(242 242 242 / 85%);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
@@ -123,7 +123,7 @@
   gap: 12px;
   color: var(--references-accent);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -150,14 +150,14 @@
 
 .references-quotation figcaption strong {
   color: #f2f2f2;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .references-quotation figcaption span {
-  color: rgb(242 242 242 / 68%);
+  color: rgb(242 242 242 / 85%);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -177,7 +177,7 @@
   margin: 0;
   color: var(--references-accent);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -198,8 +198,8 @@
 
 .references-description {
   margin: 0 0 14px;
-  color: rgb(242 242 242 / 78%);
-  font-size: 12px;
+  color: rgb(242 242 242 / 88%);
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -247,7 +247,7 @@
 .references-number {
   color: var(--references-accent);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .references-document-content {
@@ -266,15 +266,15 @@
 }
 
 .references-document-content > span {
-  color: rgb(242 242 242 / 78%);
-  font-size: 11px;
+  color: rgb(242 242 242 / 88%);
+  font-size: 13px;
   line-height: 1.35;
 }
 
 .references-document-content small {
   color: var(--references-accent);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .references-action {
@@ -286,7 +286,7 @@
   padding: 0 10px;
   color: var(--references-accent);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 13px;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -309,9 +309,9 @@
 
 .references-note {
   margin: 10px 0 0;
-  color: rgb(242 242 242 / 65%);
+  color: rgb(242 242 242 / 82%);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -331,9 +331,9 @@
 }
 
 .references-companies-header > span {
-  color: rgb(242 242 242 / 65%);
+  color: rgb(242 242 242 / 82%);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .references-logos {
@@ -497,8 +497,8 @@
     border: 0;
     border-top: 2px solid rgb(242 242 242 / 15%);
     background: transparent;
-    color: rgb(242 242 242 / 65%);
-    font: 400 11px var(--font-geist-mono), monospace;
+    color: rgb(242 242 242 / 85%);
+    font: 400 13px var(--font-geist-mono), monospace;
     cursor: pointer;
   }
 
@@ -533,7 +533,7 @@
     margin-bottom: 18px;
     color: var(--references-accent);
     font-family: var(--font-geist-mono), monospace;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -556,8 +556,8 @@
   }
 
   .references-mobile-role {
-    color: rgb(242 242 242 / 78%);
-    font-size: 13px;
+    color: rgb(242 242 242 / 88%);
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -565,7 +565,7 @@
     margin-top: 6px;
     color: var(--references-accent);
     font-family: var(--font-geist-mono), monospace;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .references-mobile-record figure {
@@ -590,14 +590,14 @@
 
   .references-mobile-record figcaption strong {
     color: #f2f2f2;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
   }
 
   .references-mobile-record figcaption span {
-    color: rgb(242 242 242 / 65%);
+    color: rgb(242 242 242 / 85%);
     font-family: var(--font-geist-mono), monospace;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .references-mobile-pdf {
@@ -611,7 +611,7 @@
     border: 1px solid var(--references-border);
     color: var(--references-accent);
     font-family: var(--font-geist-mono), monospace;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
     text-decoration: none;
   }

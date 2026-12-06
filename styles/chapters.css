@@ -97,3 +97,10 @@
     color: rgb(242 242 242 / 85%);
   }
 }
+
+@media (min-width: 861px) {
+  .chapter-panel .eyebrow,
+  .chapter-panel .references-eyebrow {
+    display: none;
+  }
+}

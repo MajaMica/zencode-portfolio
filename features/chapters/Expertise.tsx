@@ -1,9 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { expertise } from "@/content/expertise";
+import type { ExpertiseContent } from "@/content/types";
 
-export default function Expertise() {
+export default function Expertise({
+  content: expertise,
+}: {
+  content: ExpertiseContent;
+}) {
   const gridRef = useRef<HTMLDivElement>(null);
   const [activeArea, setActiveArea] = useState(0);
 
@@ -56,7 +60,7 @@ export default function Expertise() {
 
       <nav
         className="expertise-navigation"
-        aria-label="Expertise areas"
+        aria-label={expertise.navigationLabel}
       >
         {expertise.areas.map((area, index) => (
           <button
@@ -105,7 +109,7 @@ export default function Expertise() {
       </div>
 
       <div className="expertise-pagination">
-        <span>Swipe to explore</span>
+        <span>{expertise.swipeLabel}</span>
 
         <span>
           {expertise.areas[activeArea].id} / {String(expertise.areas.length).padStart(2, "0")}

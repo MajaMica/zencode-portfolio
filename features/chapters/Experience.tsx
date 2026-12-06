@@ -1,6 +1,10 @@
-import { experience } from "@/content/experience";
+import type { ExperienceContent } from "@/content/types";
 
-export default function Experience() {
+export default function Experience({
+  content: experience,
+}: {
+  content: ExperienceContent;
+}) {
   return (
     <section
       className="chapter-panel experience"

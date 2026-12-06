@@ -8,10 +8,8 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import {
-  contact,
-  contactCommands,
-} from "@/content/contact";
+import { contact } from "@/content/contact";
+import type { ContactDictionary, TerminalDictionary } from "@/content/types";
 
 type CommandResult = {
   id: number;
@@ -23,7 +21,13 @@ type CommandResult = {
   };
 };
 
-export default function ContactTerminal() {
+export default function ContactTerminal({
+  content,
+  terminal,
+}: {
+  content: ContactDictionary;
+  terminal: TerminalDictionary;
+}) {
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<CommandResult[]>([]);
   const [showIntro, setShowIntro] = useState(true);
@@ -57,7 +61,7 @@ export default function ContactTerminal() {
 
     switch (command) {
       case "help":
-        result.lines = contactCommands.map(
+        result.lines = content.commands.map(
           (item) =>
             `${item.name.padEnd(15)} ${item.description}`,
         );
@@ -66,30 +70,17 @@ export default function ContactTerminal() {
       case "whoami":
         result.lines = [
           contact.name,
-          contact.role,
-          "Independent developer since 2019.",
-          "Seven years of production experience.",
+          content.role,
+          ...content.whoami,
         ];
         break;
 
       case "stack":
-        result.lines = [
-          "Backend: Node.js, TypeScript, PHP",
-          "Frontend: React, Next.js",
-          "Mobile: React Native, Expo",
-          "Data: PostgreSQL, MySQL, Prisma",
-          "Commerce: WordPress, WooCommerce",
-          "Environment: Linux, Git, Docker",
-        ];
+        result.lines = content.stack;
         break;
 
       case "availability":
-        result.lines = [
-          "Based in Serbia.",
-          "Relocating to Germany.",
-          "Open to full-stack engineering roles.",
-          "Particular interest in backend systems and application architecture.",
-        ];
+        result.lines = content.availabilityOutput;
         break;
 
       case "contact":
@@ -98,7 +89,7 @@ export default function ContactTerminal() {
           contact.email,
         ];
         result.link = {
-          label: "Send email",
+          label: content.sendEmail,
           href: `mailto:${contact.email}`,
         };
         break;
@@ -112,15 +103,15 @@ export default function ContactTerminal() {
 
       case "linkedin":
         result.link = {
-          label: "Open LinkedIn profile",
+          label: content.openLinkedin,
           href: contact.linkedin,
         };
         break;
 
       default:
         result.lines = [
-          `Unknown command: ${command}`,
-          "Type help to list available commands.",
+          `${content.unknownCommand}: ${command}`,
+          content.helpMessage,
         ];
     }
 
@@ -148,26 +139,23 @@ export default function ContactTerminal() {
             </div>
 
             <h2 className="contact-heading">
-              The next chapter.
-              <em>Germany.</em>
+              {content.heading}
+              <em>{content.accent}</em>
             </h2>
 
             <p className="contact-description">
-              Open to full-stack engineering opportunities,
-              with a particular interest in backend systems,
-              application architecture and long-term
-              product development.
+              {content.description}
             </p>
 
             <div className="contact-availability">
-              <span>Based in Serbia</span>
-              <span>Relocating to Germany</span>
-              <span>Open to opportunities</span>
+              {content.availability.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
             </div>
 
             <div className="contact-links">
               <a href={`mailto:${contact.email}`}>
-                Email
+                {content.emailLabel}
               </a>
 
               <a
@@ -197,14 +185,14 @@ export default function ContactTerminal() {
             </div>
 
             <div className="contact-command-hint">
-              Interactive terminal. Type{" "}
+              {content.hintBefore}{" "}
               <button
                 type="button"
                 onClick={() => execute("help")}
               >
                 help
               </button>
-              {" "}to explore.
+              {" "}{content.hintAfter}
             </div>
           </div>
         )}
@@ -212,7 +200,7 @@ export default function ContactTerminal() {
         <div
           className="contact-history"
           role="log"
-          aria-label="Command output"
+          aria-label={content.outputLabel}
           aria-live="polite"
         >
           {history.map((result) => (
@@ -253,7 +241,7 @@ export default function ContactTerminal() {
       </div>
 
       <div className="contact-quick-commands">
-        {contactCommands.map((item) => (
+        {content.commands.map((item) => (
           <button
             type="button"
             key={item.name}
@@ -273,8 +261,8 @@ export default function ContactTerminal() {
 
         <input
           type="text"
-          aria-label="Terminal command"
-          placeholder="type help"
+          aria-label={terminal.commandLabel}
+          placeholder={terminal.placeholder}
           autoComplete="off"
           spellCheck={false}
           value={input}
@@ -282,7 +270,7 @@ export default function ContactTerminal() {
         />
 
         <button type="submit">
-          Enter
+          {content.enterLabel}
         </button>
       </form>
     </>

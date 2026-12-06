@@ -1,9 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { architecture } from "@/content/architecture";
+import type { ArchitectureContent } from "@/content/types";
 
-export default function Architecture() {
+export default function Architecture({
+  content: architecture,
+}: {
+  content: ArchitectureContent;
+}) {
   const [activeSystem, setActiveSystem] = useState(0);
 
   const system = architecture.systems[activeSystem];
@@ -48,7 +52,7 @@ export default function Architecture() {
 
       <div className="architecture-system">
         <div className="architecture-system-header">
-          <span>System overview</span>
+          <span>{architecture.overviewLabel}</span>
           <span>
             {system.index} /{" "}
             {String(architecture.systems.length).padStart(2, "0")}
@@ -58,7 +62,7 @@ export default function Architecture() {
         <div
           className="architecture-switch"
           role="group"
-          aria-label="Select system architecture"
+          aria-label={architecture.navigationLabel}
         >
           {architecture.systems.map((item, index) => (
             <button
@@ -68,9 +72,7 @@ export default function Architecture() {
               onClick={() => setActiveSystem(index)}
             >
               <span>{item.index}</span>
-              {item.id === "nutrition"
-                ? "Nutrition platform"
-                : "Loyalty service"}
+              {item.tabLabel}
             </button>
           ))}
         </div>

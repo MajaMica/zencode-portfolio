@@ -113,7 +113,7 @@
 
 .projects-index {
   color: var(--projects-blue);
-  font: 400 10px var(--font-geist-mono), monospace;
+  font: 400 12px var(--font-geist-mono), monospace;
 }
 
 .projects-list-name {
@@ -130,8 +130,8 @@
 }
 
 .projects-list-name small {
-  color: rgb(242 242 242 / 70%);
-  font: 400 10px/1.4 var(--font-geist-mono), monospace;
+  color: rgb(242 242 242 / 85%);
+  font: 400 13px/1.4 var(--font-geist-mono), monospace;
 }
 
 .projects-indicator {
@@ -173,7 +173,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font: 400 11px/1.5 var(--font-geist-mono), monospace;
+  font: 400 13px/1.5 var(--font-geist-mono), monospace;
 }
 
 .projects-display-header {
@@ -238,7 +238,7 @@
   border-radius: 4px;
   background: rgb(5 8 12 / 85%);
   color: #f2f2f2;
-  font: 400 10px var(--font-geist-mono), monospace;
+  font: 400 11px var(--font-geist-mono), monospace;
 }
 
 .projects-media-grid {
@@ -297,8 +297,8 @@
 
 .projects-media-caption {
   min-height: 30px;
-  color: rgb(242 242 242 / 75%);
-  font-size: 10px;
+  color: rgb(242 242 242 / 85%);
+  font-size: 12px;
 }
 
 .projects-gallery-controls {
@@ -312,8 +312,8 @@
   padding: 5px 0;
   border: 0;
   background: transparent;
-  color: rgb(242 242 242 / 80%);
-  font: 400 11px var(--font-geist-mono), monospace;
+  color: rgb(242 242 242 / 90%);
+  font: 400 13px var(--font-geist-mono), monospace;
   cursor: pointer;
 }
 
@@ -364,7 +364,7 @@
   right: 4px;
   bottom: 4px;
   padding: 3px 5px;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .projects-details {
@@ -375,7 +375,7 @@
 
 .projects-project-name {
   color: var(--projects-accent);
-  font: 400 10px/1.5 var(--font-geist-mono), monospace;
+  font: 400 12px/1.5 var(--font-geist-mono), monospace;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -430,7 +430,7 @@
 .projects-engineering h4 {
   margin: 0 0 5px;
   color: var(--projects-accent);
-  font: 500 12px/1.5 var(--font-geist-mono), monospace;
+  font: 500 13px/1.5 var(--font-geist-mono), monospace;
   letter-spacing: .04em;
   text-transform: uppercase;
 }
@@ -451,8 +451,8 @@
   margin: 12px 0 0;
   padding: 5px 0 5px 10px;
   border-left: 2px solid rgb(63 178 218 / 55%);
-  color: rgb(242 242 242 / 88%);
-  font-size: clamp(11px, .8vw, 13px);
+  color: rgb(242 242 242 / 92%);
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -467,7 +467,7 @@
 
 .projects-technologies li {
   color: var(--projects-accent);
-  font: 400 12px/1.6 var(--font-geist-mono), monospace;
+  font: 400 13px/1.6 var(--font-geist-mono), monospace;
 }
 
 .projects-technologies li:not(:last-child)::after {
@@ -537,8 +537,8 @@
 }
 
 .projects-metric span {
-  color: rgb(242 242 242 / 80%);
-  font: 400 10px/1.5 var(--font-geist-mono), monospace;
+  color: rgb(242 242 242 / 90%);
+  font: 400 13px/1.5 var(--font-geist-mono), monospace;
 }
 
 .projects-flow-media {
@@ -763,8 +763,8 @@
     border: 0;
     border-top: 1px solid rgb(242 242 242 / 15%);
     background: transparent;
-    color: rgb(242 242 242 / 65%);
-    font: 400 11px var(--font-geist-mono), monospace;
+    color: rgb(242 242 242 / 85%);
+    font: 400 13px var(--font-geist-mono), monospace;
     cursor: pointer;
   }
 
@@ -784,7 +784,7 @@
 
   .projects-mobile-identity > span {
     color: var(--projects-accent);
-    font: 400 11px var(--font-geist-mono), monospace;
+    font: 400 13px var(--font-geist-mono), monospace;
     text-transform: uppercase;
     letter-spacing: .08em;
   }
@@ -836,7 +836,7 @@
 
   .projects-display-header {
     padding-bottom: 14px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .projects-display-header > span:last-child {
@@ -898,7 +898,7 @@
   }
 
   .projects-media-caption {
-    font-size: 11px;
+    font-size: 12px;
     gap: 8px;
   }
 
@@ -960,7 +960,7 @@
 
   .projects-evidence {
     margin-top: 18px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
   }
 
@@ -970,7 +970,7 @@
   }
 
   .projects-technologies li {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
   }
 
@@ -998,7 +998,7 @@
     background: #0c1821;
     box-shadow: none;
     text-shadow: none;
-    font-size: 10px;
+    font-size: 13px;
     line-height: 1.4;
     text-align: center;
   }
@@ -1024,7 +1024,7 @@
   }
 
   .projects-metric span {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .projects-lightbox {

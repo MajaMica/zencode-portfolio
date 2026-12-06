@@ -1,3 +1,5 @@
+import { getDictionary } from "@/content";
+import type { Locale } from "@/content/types";
 import Background from "@/features/background/Background";
 import Terminal from "@/features/terminal/Terminal";
 import Hero from "@/features/chapters/Hero";
@@ -24,22 +26,32 @@ import "@/styles/projects.css";
 import "@/styles/references.css";
 import "@/styles/background.css";
 
-export default function PortfolioStage() {
+export default async function PortfolioStage({
+  locale = "en",
+}: {
+  locale?: Locale;
+}) {
+  const dictionary = await getDictionary(locale);
+
   return (
     <main className="portfolio">
       <ScrollController />
       <Background />
-      <Hud />
+      <Hud locale={locale} content={dictionary.navigation} />
 
       <div className="portfolio-stage">
-        <Hero />
-        <Experience />
-        <Expertise />
-        <Architecture />
-        <Projects />
-        <References />
-        <MobileContact />
-        <Terminal />
+        <Hero content={dictionary.hero} />
+        <Experience content={dictionary.experience} />
+        <Expertise content={dictionary.expertise} />
+        <Architecture content={dictionary.architecture} />
+        <Projects
+          projects={dictionary.projects}
+          ui={dictionary.projectsUI}
+          diagrams={dictionary.projectDiagrams}
+        />
+        <References content={dictionary.references} />
+        <MobileContact content={dictionary.contact} terminal={dictionary.terminal} />
+        <Terminal dictionary={dictionary.terminal} contact={dictionary.contact} />
       </div>
 
       <div className="portfolio-scroll" aria-hidden="true">

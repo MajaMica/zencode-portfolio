@@ -1,0 +1,97 @@
+import type { ReferencesContent } from "@/content/types";
+
+const references = [
+  {
+    name: "Chef Nemanja",
+    person: "Nemanja Ljubisavljević",
+    position: "Gründer & Inhaber",
+    role: "Full-Stack-Softwareentwicklung",
+    period: "2026 — Heute",
+    document: "nemanja.pdf",
+    quote: "Sie übernahm die Verantwortung für die Datenbankarchitektur, das Backend, die Administrationsoberfläche und die mobile Anwendung.",
+  },
+  {
+    name: "NETM.rs",
+    person: "Nenad Jeremić",
+    position: "Geschäftsführer",
+    role: "Backend & Produktivsysteme",
+    period: "2026 — Heute",
+    document: "netm.pdf",
+    quote: "Eine von Marijas größten Stärken ist ihre Fähigkeit, bestehende Codebasen schnell zu verstehen und zu übernehmen, auch bei Projekten, die sie ursprünglich nicht selbst entwickelt hat.",
+  },
+  {
+    name: "Sigurna Kupovina Online",
+    person: "Aleksandar Ridjošić",
+    position: "Inhaber",
+    role: "Rund 10 Onlineshops & langfristige Wartung",
+    period: "2019 — 2025",
+    document: "sigurna-kupovina.pdf",
+    quote: "Sie war unsere leitende technische Entwicklerin für rund zehn WooCommerce-basierte Onlineshops, die einen wesentlichen Teil unseres Onlinevertriebs darstellten.",
+  },
+  {
+    name: "Spinola Alt",
+    person: "Nenad Stojanović",
+    position: "Inhaber / Geschäftsführer",
+    role: "E-Commerce Engineering & Weiterentwicklung",
+    period: "2021 — Heute",
+    document: "spinola-alt.pdf",
+    quote: "Ihre Arbeit hatte einen direkten und messbaren Einfluss auf die Performance, Stabilität und Benutzerfreundlichkeit unserer E-Commerce-Plattformen.",
+  },
+  {
+    name: "3D Art Reklame",
+    person: "Miloš Jovanović",
+    position: "Inhaber / Geschäftsführer",
+    role: "KI-Integration & individuelle Sage-Entwicklung",
+    period: "2022 — Heute",
+    document: "3d-art-reklame.pdf",
+    quote: "…ist in der Lage, die Verantwortung für die Umsetzung von der Entwicklung über das Deployment bis hin zur laufenden Wartung zu übernehmen.",
+  },
+];
+
+const companyLogos = [
+  { number: 1, name: "Chef Nemanja" },
+  { number: 6, name: "Sigurna Kupovina Online" },
+  { number: 15, name: "Online Nameštaj" },
+  { number: 13, name: "Bagdala Travel" },
+  { number: 7, name: "Personal Trainer Nemanja" },
+  { number: 11, name: "Podonova" },
+  { number: 4, name: "Shipping Containers Europe", dark: true },
+  { number: 5, name: "Alu Profils" },
+  { number: 3, name: "Sve na dlanu" },
+  { number: 8, name: "Super Shop" },
+  { number: 9, name: "HitCijena" },
+  { number: 14, name: "Onlinehandelsprojekt" },
+  { number: 2, name: "Les Gâteaux de Marie" },
+  { number: 10, name: "Kosmetikprojekt" },
+  { number: 12, name: "Fachfußpflege Praxis" },
+  { number: 16, name: "Igračke za decu" },
+].map((logo) => ({
+  ...logo,
+  src: `/images/projects/companylogo/company-${String(logo.number).padStart(2, "0")}.webp`,
+}));
+
+export const referencesContent: ReferencesContent = {
+  ui: {
+    "eyebrow": "Referenzen",
+    "heading": "Fünf unterschriebene Referenzen.",
+    "accent": "Vier laufende Kooperationen.",
+    "intro": "Für mich endet eine berufliche Zusammenarbeit selten mit der Fertigstellung eines Projekts.",
+    "description": "Mehrere Kunden arbeiten seit Jahren mit mir zusammen – von der ersten Entwicklung über die Wartung im Produktivbetrieb bis hin zu neuen Projekten. Eine Zusammenarbeit umfasste allein rund zehn Onlineshops über sechs Jahre.",
+    "quotationLabel": "Kundenstimmen · Übersetzt",
+    "signedReference": "Unterzeichnete Referenz",
+    "originalRecommendation": "Originales Empfehlungsschreiben",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "documentsLabel": "Originaldokumente",
+    "documentsHeading": "Unterzeichnet von meinen Auftraggebern.",
+    "documentsDescription": "Wählen Sie ein Unternehmen, um einen Auszug zu lesen oder das originale Empfehlungsschreiben zu öffnen.",
+    "signedPdf": "Signiertes PDF",
+    "pdfNote": "Übersetzte Zitate · Originaldokumente als PDF in einem neuen Tab",
+    "companiesLabel": "Ausgewählte Kundenprojekte",
+    "period": "2019 — Heute",
+    "openPdfBefore": "Unterzeichnete Referenz von",
+    "openPdfAfter": "als PDF in einem neuen Tab öffnen"
+  },
+  references,
+  companyLogos,
+};

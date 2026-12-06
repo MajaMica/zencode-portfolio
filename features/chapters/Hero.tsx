@@ -1,4 +1,6 @@
-export default function Hero() {
+import type { HeroContent } from "@/content/types";
+
+export default function Hero({ content }: { content: HeroContent }) {
   return (
     <section
       className="chapter-panel identity"
@@ -6,7 +8,7 @@ export default function Hero() {
       aria-labelledby="identity-heading"
     >
       <div className="eyebrow">
-        <b>01</b> Identity
+        <b>01</b> {content.eyebrow}
       </div>
 
       <h1 id="identity-heading">
@@ -15,45 +17,31 @@ export default function Hero() {
       </h1>
 
       <p className="identity-statement">
-  I build software
-  <em>that has to keep working.</em>
-</p>
+        {content.statement}
+        <em>{content.statementAccent}</em>
+      </p>
 
       <p className="lede">
-        I&apos;m Marija, a full-stack developer with seven years
-        in production. TypeScript, Node.js, PostgreSQL and
-        React today, PHP and WooCommerce before that.
+        {content.introduction}
       </p>
 
       <div className="identity-meta">
-  <div className="identity-meta-item">
-    <span className="identity-meta-index">01</span>
-    <span className="identity-meta-label">
-      Experience
-    </span>
-    <strong>7 years in production</strong>
-  </div>
-
-  <div className="identity-meta-item">
-    <span className="identity-meta-index">02</span>
-    <span className="identity-meta-label">
-      Engineering focus
-    </span>
-    <strong>Full-stack development</strong>
-  </div>
-
-  <div className="identity-meta-item">
-    <span className="identity-meta-index">03</span>
-    <span className="identity-meta-label">
-      Relocation
-    </span>
-    <strong>Germany</strong>
-  </div>
-</div>
+        {content.meta.map((item, index) => (
+          <div className="identity-meta-item" key={index}>
+            <span className="identity-meta-index">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="identity-meta-label">
+              {item.label}
+            </span>
+            <strong>{item.value}</strong>
+          </div>
+        ))}
+      </div>
 
       <div className="scroll-cue" aria-hidden="true">
         <i />
-        Scroll to enter
+        {content.scrollCue}
       </div>
     </section>
   );

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { Locale, NavigationContent } from "@/content/types";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CHAPTERS, CHAPTER_COUNT } from "@/features/scroll/chapters";
@@ -11,7 +12,13 @@ import {
   getServerChapter,
 } from "@/features/scroll/chapter-store";
 
-export default function Hud() {
+export default function Hud({
+  locale,
+  content,
+}: {
+  locale: Locale;
+  content: NavigationContent;
+}) {
   const [opened, setOpened] = useState(false);
   const navigationRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -77,7 +84,7 @@ export default function Hud() {
     >
       <Link
         className="hud-mark"
-        href="/"
+        href={locale === "de" ? "/de" : "/"}
         onClick={(event) => {
           event.preventDefault();
           navigateToChapter(0);
@@ -96,12 +103,12 @@ export default function Hud() {
 
       <div className="hud-mobile-chapter">
         <span>{current}</span>
-        <span>{chapter.name}</span>
+        <span>{content.chapters[chapter.id]}</span>
       </div>
 
       <nav
         className="hud-navigation"
-        aria-label="Portfolio navigation"
+        aria-label={content.ariaLabel}
         ref={navigationRef}
       >
         <div className="hud-navigation-links">
@@ -112,7 +119,7 @@ export default function Hud() {
             aria-controls="hud-index"
             onClick={() => setOpened(!opened)}
           >
-            Index
+            {content.index}
             <span aria-hidden="true">
               {opened ? "−" : "+"}
             </span>
@@ -123,7 +130,7 @@ export default function Hud() {
             aria-current={activeChapter === 4 ? "location" : undefined}
             onClick={() => navigateToChapter(4)}
           >
-            Projects
+            {content.projects}
           </button>
 
           <button
@@ -131,15 +138,15 @@ export default function Hud() {
             aria-current={activeChapter === 6 ? "location" : undefined}
             onClick={() => navigateToChapter(6)}
           >
-            Contact
+            {content.contact}
           </button>
         </div>
 
         {opened && (
           <div className="hud-index" id="hud-index">
             <div className="hud-index-label">
-              Portfolio index
-              <span>{total} chapters</span>
+              {content.portfolioIndex}
+              <span>{total} {content.chaptersLabel}</span>
             </div>
 
             {CHAPTERS.map((item, index) => (
@@ -157,7 +164,7 @@ export default function Hud() {
                 </span>
 
                 <span className="hud-index-name">
-                  {item.name}
+                  {content.chapters[item.id]}
                 </span>
 
                 <span className="hud-index-arrow" aria-hidden="true">
@@ -169,19 +176,41 @@ export default function Hud() {
         )}
       </nav>
 
-      <div className="hud-status">
-        <span className="hud-chapter">
-          {current} / {total} — {chapter.name}
-        </span>
+        <div
+          className="hud-language"
+          role="group"
+          aria-label={content.languageLabel}
+        >
+          <Link
+            href="/"
+            lang="en"
+            hrefLang="en"
+            aria-label="English"
+            aria-current={locale === "en" ? "page" : undefined}
+          >
+            EN
+          </Link>
 
-        <span className="hud-mobile-count">
-          {current} / {total}
-        </span>
+          <span aria-hidden="true">/</span>
 
-        <span className="hud-location">
-          Serbia · Relocating to Germany
-        </span>
-      </div>
+          <Link
+            href="/de"
+            lang="de"
+            hrefLang="de"
+            aria-label="Deutsch"
+            aria-current={locale === "de" ? "page" : undefined}
+          >
+            DE
+          </Link>
+        </div>
+        <div className="hud-status">
+          <span className="hud-chapter">
+            {current} / {total} — {content.chapters[chapter.id]}
+          </span>
+          <span className="hud-location">
+            {content.location}
+          </span>
+        </div>
     </header>
   );
 }
