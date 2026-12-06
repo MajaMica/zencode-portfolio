@@ -289,9 +289,25 @@ export const projects: Project[] = [
     status: "Production experience",
     headline: "3,000+ products. New domain. Zero downtime.",
     description:
-      "Lead development across approximately ten WooCommerce stores with 5,000 to 6,000 products each, alongside other commerce engagements. Custom pricing, checkout logic and XML feeds connect purchasing flows with external sales partners.",
-    engineering:
-      "Quantity-based pricing, conditional discounts, express delivery options, shipping incentives, product recommendations and loyalty redemption. XML product feeds connect stores with external sales platforms. Database optimization and caching reduced page load times in furniture retail. I also led the main store migration from onlinenamestaj.rs to huluvulu.rs without downtime.",
+      "I led development across approximately ten WooCommerce stores with 5,000 to 6,000 products each, alongside other commerce engagements. My work included custom pricing, checkout logic, catalog migrations and integrations with external sales partners. One of these commercial integrations has since evolved into an independent open-source XML feed engine.",
+    engineering: [
+      {
+        title: "Commerce systems",
+        text: "Quantity-based pricing, conditional discounts, express delivery options, shipping incentives, product recommendations and loyalty redemption. Custom business logic extends WooCommerce beyond its standard purchasing flows.",
+      },
+      {
+        title: "Migration and performance",
+        text: "Database optimization and caching reduced page load times in furniture retail. I also led the main store migration from onlinenamestaj.rs to huluvulu.rs without downtime.",
+      },
+      {
+        title: "WooCommerce XML Feed",
+        text: "I extracted and modernized my original commercial XML integration into an independent open-source project. The engine uses batch-based product processing, configurable mapping, exact decimal arithmetic, incremental XML serialization, streaming validation and atomic file publication.",
+      },
+      {
+        title: "Execution and reliability",
+        text: "Action Scheduler handles background generation and event-driven refresh. Exclusive locking prevents overlapping generation, while the HTTP endpoint serves the last published document independently. Runtime cache management limits memory growth during large catalog exports. The current architecture targets single-server deployments with local filesystem storage.",
+      },
+    ],
     layout: "mosaic",
     media: [
       ...gallery("smart-cart", "feature", 3, "Commerce feature"),
@@ -303,18 +319,37 @@ export const projects: Project[] = [
       "WordPress",
       "JavaScript",
       "MySQL",
-      "XML",
+      "XMLWriter",
+      "XMLReader",
+      "Action Scheduler",
       "REST API",
     ],
     metrics: [
       { value: "3,000+", label: "Migrated products" },
       { value: "0", label: "Migration downtime" },
       { value: "30,000+", label: "Product images in a store" },
-      { value: "−40%", label: "Page load time" },
+      { value: "−40%", label: "Historical page load time" },
+      { value: "−98.92%", label: "Feed additional PHP memory" },
+      { value: "10,000", label: "Feed benchmark products" },
+      { value: "496", label: "Feed passing tests" },
+      { value: "Level 10", label: "Feed PHPStan analysis" },
     ],
     evidence:
-      "Historical results: 3,000+ products migrated without downtime for a furniture retailer; approximately 40% faster page loading during the same client engagement. The image count is a separate historical catalog metric.",
-    links: [],
+      "Historical production results include the migration of 3,000+ products without downtime and approximately 40% faster page loading during the same client engagement. The image count is a separate historical catalog metric. In local WooCommerce benchmarks, XML Feed v2 reduced additional PHP memory from 225.11 MiB to 2.44 MiB for 10,000 products, with identical XML output in the controlled comparison. Version 2.0.0 is publicly released but has not yet been deployed to production.",
+    links: [
+      {
+        label: "XML Feed source code",
+        url: "https://github.com/MajaMica/woocommerce-xml-feed",
+      },
+      {
+        label: "Benchmarks",
+        url: "https://github.com/MajaMica/woocommerce-xml-feed/blob/main/docs/BENCHMARKS.md",
+      },
+      {
+        label: "Release v2.0.0",
+        url: "https://github.com/MajaMica/woocommerce-xml-feed/releases/tag/v2.0.0",
+      },
+    ],
   },
   {
     id: "bagdala-travel",
